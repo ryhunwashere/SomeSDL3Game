@@ -1,6 +1,6 @@
 #pragma once
-#include "entity/entity_character.h"
-#include "asset/asset_track.h"
+#include "entity_character.h"
+#include "../asset/asset_track.h"
 
 namespace rgp {
     class PlayerEntity final : public CharacterEntity {

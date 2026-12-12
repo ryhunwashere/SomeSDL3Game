@@ -1,9 +1,9 @@
 #pragma once
 #include "scene.h"
-#include "entity/entity_player.h"
-#include "entity/entity_text.h"
-#include "manager/manager_bullet.h"
-#include "type/type_vector2f.h"
+#include "../entity/entity_player.h"
+#include "../entity/entity_text.h"
+#include "../manager/manager_bullet.h"
+#include "../type/type_vector2f.h"
 
 namespace rgp {
 	class LevelOneScene final : public Scene {

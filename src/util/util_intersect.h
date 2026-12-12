@@ -2,7 +2,7 @@
 #include <SDL3/SDL_rect.h>
 
 #include "util_math.h"
-#include "type/type_circle.h"
+#include "../type/type_circle.h"
 
 namespace rgp::util::intersect {
     static auto hasIntersection(const Circle& circleA, const Circle& circleB) -> bool {

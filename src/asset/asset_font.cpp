@@ -1,7 +1,7 @@
 #include <SDL3_ttf/SDL_ttf.h>
-#include "asset/asset_font.h"
+#include "asset_font.h"
 
-#include "except_sdl.h"
+#include "../except_sdl.h"
 
 rgp::Font::Font(const std::string_view fontPath, const float size, const TTF_HorizontalAlignment align)
     : m_fontPtr(TTF_OpenFont(fontPath.data(), size)) {

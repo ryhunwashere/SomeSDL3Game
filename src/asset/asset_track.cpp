@@ -1,11 +1,11 @@
-#include "asset/asset_track.h"
+#include "asset_track.h"
 
 #include <algorithm>
 
 #include <cassert>
 
-#include "except_sdl.h"
-#include "manager/manager_audio.h"
+#include "../except_sdl.h"
+#include "../manager/manager_audio.h"
 
 rgp::Track::Track(AudioManager& audioManager, const AudioType type, const bool isLooping) :
     m_trackPtr(MIX_CreateTrack(audioManager.getMixer())) {

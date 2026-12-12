@@ -1,9 +1,9 @@
-#include "manager/manager_bullet.h"
+#include "manager_bullet.h"
 
 #include <cmath>
 
-#include "game_context.h"
-#include "constant/constant.h"
+#include "../game_context.h"
+#include "../constant/constant.h"
 
 rgp::BulletManager::BulletManager(GameContext& ctx) : m_ctx(ctx) {
     SDL_Log("Bullet manager loaded");

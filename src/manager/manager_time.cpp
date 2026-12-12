@@ -1,5 +1,5 @@
 #include <chrono>
-#include "manager/manager_time.h"
+#include "manager_time.h"
 
 void rgp::TimeManager::updateDeltaTime() {
     const auto currentTime = SDL_GetTicksNS();

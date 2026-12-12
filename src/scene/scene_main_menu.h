@@ -1,7 +1,7 @@
 #pragma once
 #include "scene.h"
-#include "asset/asset_track.h"
-#include "entity/entity_button.h"
+#include "../asset/asset_track.h"
+#include "../entity/entity_button.h"
 
 namespace rgp {
 	class MainMenuScene final : public Scene {

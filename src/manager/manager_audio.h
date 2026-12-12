@@ -3,8 +3,8 @@
 #include <memory>
 #include <SDL3_mixer/SDL_mixer.h>
 
-#include "asset/asset_audio.h"
-#include "enum/enum_audio_type.h"
+#include "../asset/asset_audio.h"
+#include "../enum/enum_audio_type.h"
 
 namespace rgp {
     class AudioManager {

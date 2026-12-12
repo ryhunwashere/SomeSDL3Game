@@ -1,5 +1,5 @@
 #include <SDL3/SDL.h>
-#include "manager/manager_input.h"
+#include "manager_input.h"
 
 void rgp::InputManager::keepTrackOfPreviousState() {
     m_previousKeys = m_currentKeys;

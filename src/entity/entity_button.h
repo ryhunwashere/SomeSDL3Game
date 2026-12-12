@@ -4,7 +4,7 @@
 
 #include "entity.h"
 #include "interface/interface_drawable.h"
-#include "type/type_color.h"
+#include "../type/type_color.h"
 
 namespace rgp {
     class TextEntity;

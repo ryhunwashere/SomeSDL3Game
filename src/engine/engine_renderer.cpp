@@ -1,10 +1,10 @@
 #include <SDL3/SDL.h>
-#include "engine/engine_renderer.h"
+#include "engine_renderer.h"
 
 #include <cmath>
 #include <span>
 
-#include "type/type_circle.h"
+#include "../type/type_circle.h"
 
 constexpr auto WINDOW_TITLE         = "This is a window";
 constexpr auto BLACK_OPAQUE_F       = rgp::constant::color::BLACK_OPAQUE_F;

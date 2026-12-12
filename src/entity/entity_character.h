@@ -1,10 +1,10 @@
 #pragma once
 
-#include "game_context.h"
-#include "entity/entity.h"
+#include "../game_context.h"
+#include "entity.h"
 #include "interface/interface_drawable.h"
 #include "interface/interface_fixed_updatable.h"
-#include "manager/manager_bullet.h"
+#include "../manager/manager_bullet.h"
 
 namespace rgp {
     class CharacterEntity : public Entity, public IFixedUpdatable, public IDrawable {

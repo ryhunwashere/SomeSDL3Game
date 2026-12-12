@@ -1,7 +1,7 @@
 #include <SDL3/SDL.h>
 #include <format>
-#include "scene/scene_level_one.h"
-#include "util/util_intersect.h"
+#include "scene_level_one.h"
+#include "../util/util_intersect.h"
 
 rgp::LevelOneScene::LevelOneScene(GameContext& ctx) :
 	Scene(ctx),

@@ -41,70 +41,18 @@ set(SOURCES
         src/asset/asset_track.cpp
 
         src/factory/factory_font.cpp
+        src/util/util_intersect.h
+        src/util/util_logger.h
+        src/type/type_circle.h
+        src/type/type_color.h
+        src/type/type_vector2f.h
 )
 
-set(HEADERS
-        include/game.h
-        include/game_context.h
-        include/except_sdl.h
-
-        include/engine/engine_renderer.h
-        include/engine/engine_text.h
-
-        include/entity/entity.h
-        include/entity/entity_character.h
-        include/entity/entity_player.h
-        include/entity/entity_enemy.h
-        include/entity/entity_text.h
-        include/entity/entity_button.h
-        include/entity/entity_bullet.h
-        include/entity/entity_player.h
-
-        include/manager/manager_input.h
-        include/manager/manager_texture.h
-        include/manager/manager_scene.h
-        include/manager/manager_time.h
-        include/manager/manager_audio.h
-        include/manager/manager_event.h
-        include/manager/manager_bullet.h
-
-        include/scene/scene.h
-        include/scene/scene_main_menu.h
-        include/scene/scene_level_one.h
-
+SET(HEADERS
         include/interface/interface_drawable.h
         include/interface/interface_event_handlable.h
-        include/interface/interface_updatable.h
         include/interface/interface_fixed_updatable.h
-
-        include/asset/asset_texture.h
-        include/asset/asset_font.h
-        include/asset/asset_audio.h
-        include/asset/asset_track.h
-
-        include/type/type_vector2f.h
-        include/type/type_color.h
-        include/type/type_circle.h
-
-        include/util/util_logger.h
-        include/util/util_math.h
-        include/util/util_intersect.h
-        include/util/util_storage.h
-
-        include/constant/constant.h
-
-        include/factory/factory_font.h
-
-        include/enum/enum_fonttype.h
-        include/enum/enum_scenetype.h
-        include/enum/enum_texture_type.h
-        include/enum/enum_audio_type.h
-        include/enum/enum_bullet_type.h
-
-        include/event/event.h
-        include/event/event_scene_change.h
-        include/event/event_player_lives_change.h
-        include/event/event_pause_state_change.h
+        include/interface/interface_updatable.h
 )
 
 add_executable(${PROJECT_NAME} ${SOURCES} ${HEADERS})

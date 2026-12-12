@@ -1,8 +1,8 @@
-#include "entity/entity_button.h"
+#include "entity_button.h"
 
-#include "game_context.h"
-#include "entity/entity_text.h"
-#include "enum/enum_fonttype.h"
+#include "../game_context.h"
+#include "entity_text.h"
+#include "../enum/enum_fonttype.h"
 
 rgp::ButtonEntity::ButtonEntity(
     GameContext& ctx,

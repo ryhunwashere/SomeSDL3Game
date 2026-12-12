@@ -1,12 +1,12 @@
 #include <string>
 
-#include "entity/entity_player.h"
+#include "entity_player.h"
 
 #include <cmath>
 
-#include "entity/entity_bullet.h"
-#include "event/event_player_lives_change.h"
-#include "type/type_vector2f.h"
+#include "entity_bullet.h"
+#include "../event/event_player_lives_change.h"
+#include "../type/type_vector2f.h"
 
 constexpr float TEXTURE_SIZE			= 100.0f;
 constexpr float MOVE_SPEED				= 1000.0f;

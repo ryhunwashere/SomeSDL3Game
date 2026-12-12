@@ -1,6 +1,6 @@
 #pragma once
 
-#include "game_context.h"
+#include "../game_context.h"
 #include "interface/interface_drawable.h"
 #include "interface/interface_fixed_updatable.h"
 #include "interface/interface_updatable.h"

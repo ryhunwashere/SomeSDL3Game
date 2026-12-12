@@ -1,8 +1,8 @@
 #include <SDL3/SDL.h>
-#include "scene/scene_main_menu.h"
+#include "scene_main_menu.h"
 
-#include "entity/entity_text.h"
-#include "util/util_math.h"
+#include "../entity/entity_text.h"
+#include "../util/util_math.h"
 
 constexpr float MIN_WIDTH = 200.0f;
 constexpr float MAX_WIDTH = 400.0f;

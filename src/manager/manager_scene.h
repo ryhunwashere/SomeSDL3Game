@@ -3,9 +3,9 @@
 #include <memory>
 #include <functional>
 
-#include "entity/entity_text.h"
-#include "scene/scene.h"
-#include "enum/enum_scenetype.h"
+#include "../entity/entity_text.h"
+#include "../scene/scene.h"
+#include "../enum/enum_scenetype.h"
 
 namespace rgp {
     class GameContext;

@@ -2,7 +2,7 @@
 #include <array>
 #include <vector>
 
-#include "entity/entity_bullet.h"
+#include "../entity/entity_bullet.h"
 #include "interface/interface_drawable.h"
 #include "interface/interface_fixed_updatable.h"
 

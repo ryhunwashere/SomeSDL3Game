@@ -1,11 +1,11 @@
-#include "manager/manager_texture.h"
+#include "manager_texture.h"
 
 #include <SDL3/SDL.h>
 #include <memory>
 
-#include "asset/asset_texture.h"
-#include "constant/constant.h"
-#include "enum/enum_texture_type.h"
+#include "../asset/asset_texture.h"
+#include "../constant/constant.h"
+#include "../enum/enum_texture_type.h"
 
 rgp::TextureManager::TextureManager(RendererEngine& renderer) :
     m_renderer(renderer),

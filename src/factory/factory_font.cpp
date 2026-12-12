@@ -1,10 +1,10 @@
 #include <cassert>
 
-#include "factory/factory_font.h"
+#include "factory_font.h"
 
 #include <SDL3_ttf/SDL_ttf.h>
 
-#include "constant/constant.h"
+#include "../constant/constant.h"
 
 rgp::FontFactory::FontFactory() : m_fontArray([] {
     constexpr auto ZEN_MARU_GOTHIC_MEDIUM = constant::path::ZEN_MARU_GOTHIC_MEDIUM_TTF_PATH;

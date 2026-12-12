@@ -1,12 +1,12 @@
-#include "manager/manager_scene.h"
+#include "manager_scene.h"
 
 #include <SDL3/SDL.h>
 #include <memory>
 #include <cassert>
 #include <format>
 
-#include "scene/scene_level_one.h"
-#include "scene/scene_main_menu.h"
+#include "../scene/scene_level_one.h"
+#include "../scene/scene_main_menu.h"
 
 rgp::SceneManager::SceneManager(GameContext& ctx)
 : m_ctx(ctx), m_fpsText(std::make_unique<TextEntity>(m_ctx, FontType::ZenMaruMedium32Left, "FPS: "))

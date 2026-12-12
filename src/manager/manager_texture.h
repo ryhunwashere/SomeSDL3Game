@@ -2,8 +2,8 @@
 #include <array>
 #include <memory>
 
-#include "asset/asset_texture.h"
-#include "enum/enum_texture_type.h"
+#include "../asset/asset_texture.h"
+#include "../enum/enum_texture_type.h"
 
 namespace rgp {
     class RendererEngine;

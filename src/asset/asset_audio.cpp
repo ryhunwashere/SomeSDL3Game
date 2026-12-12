@@ -1,9 +1,9 @@
-#include "asset/asset_audio.h"
+#include "asset_audio.h"
 
 #include <string>
 #include <SDL3/SDL_log.h>
 
-#include "except_sdl.h"
+#include "../except_sdl.h"
 
 rgp::Audio::Audio(MIX_Mixer* mixer, const std::string_view audioPath) {
     m_audioPtr = MIX_LoadAudio(mixer, audioPath.data(), false);

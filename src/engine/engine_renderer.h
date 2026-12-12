@@ -4,9 +4,9 @@
 #include <span>
 #include <SDL3/SDL.h>
 
-#include "except_sdl.h"
-#include "constant/constant.h"
-#include "type/type_circle.h"
+#include "../except_sdl.h"
+#include "../constant/constant.h"
+#include "../type/type_circle.h"
 
 namespace rgp {
     struct Circle;

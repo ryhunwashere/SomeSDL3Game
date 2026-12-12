@@ -1,5 +1,5 @@
 #pragma once
-#include "type/type_color.h"
+#include "../type/type_color.h"
 
 namespace rgp::constant {
     namespace path {

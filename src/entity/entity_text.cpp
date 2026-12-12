@@ -1,7 +1,7 @@
-#include "entity/entity_text.h"
-#include "except_sdl.h"
-#include "game_context.h"
-#include "asset/asset_font.h"
+#include "entity_text.h"
+#include "../except_sdl.h"
+#include "../game_context.h"
+#include "../asset/asset_font.h"
 
 rgp::TextEntity::TextEntity(
     GameContext& ctx,

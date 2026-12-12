@@ -1,6 +1,6 @@
 #pragma once
 #include <SDL3/SDL_rect.h>
-#include "type/type_vector2f.h"
+#include "../type/type_vector2f.h"
 
 namespace rgp {
     class Entity {

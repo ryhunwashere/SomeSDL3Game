@@ -2,8 +2,8 @@
 #include <array>
 #include <memory>
 
-#include "asset/asset_font.h"
-#include "enum/enum_fonttype.h"
+#include "../asset/asset_font.h"
+#include "../enum/enum_fonttype.h"
 
 namespace rgp {
     class Font;

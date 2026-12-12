@@ -1,4 +1,4 @@
-#include "manager/manager_event.h"
+#include "manager_event.h"
 
 rgp::EventManager::EventManager() : m_eventNum(SDL_RegisterEvents(1)) {
     if (m_eventNum == 0) throw SDLException("Register event error");

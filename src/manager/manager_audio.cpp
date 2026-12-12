@@ -1,13 +1,13 @@
-#include "manager/manager_audio.h"
+#include "manager_audio.h"
 
-#include "except_sdl.h"
+#include "../except_sdl.h"
 #include <string>
 #include <SDL3/SDL_init.h>
 #include <SDL3/SDL_log.h>
 
 #include <SDL3_mixer/SDL_mixer.h>
 
-#include "constant/constant.h"
+#include "../constant/constant.h"
 
 rgp::AudioManager::AudioManager() :
     m_mixer([]() -> MIX_Mixer* {

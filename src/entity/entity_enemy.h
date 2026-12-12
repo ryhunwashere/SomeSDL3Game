@@ -1,7 +1,7 @@
 #pragma once
 
-#include "entity/entity_character.h"
-#include "manager/manager_bullet.h"
+#include "entity_character.h"
+#include "../manager/manager_bullet.h"
 
 namespace rgp {
     class EnemyEntity : public CharacterEntity {
