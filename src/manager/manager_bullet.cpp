@@ -6,7 +6,7 @@
 #include "constant/constant.h"
 
 rgp::BulletManager::BulletManager(GameContext& ctx) : m_ctx(ctx) {
-    SDL_Log("Bullet manager loaded with O(1) Index Pools");
+    SDL_Log("Bullet manager loaded");
 }
 
 void rgp::BulletManager::fixedUpdate(const float fixedDt) {
@@ -88,11 +88,6 @@ template <size_t MaxBullets>
 void rgp::BulletManager::drawBullets(BulletPool<MaxBullets>& pool, const float alpha) {
     const auto& renderer = m_ctx.getRendererEngine();
 
-#ifndef NDEBUG
-    m_circleColliderBuffer.clear();
-    m_circleColliderBuffer.reserve(pool.activeCount);
-#endif
-
     for (size_t i = 0; i < pool.activeCount; ++i) {
         const auto& bullet = pool.memoryPool[i];
 
@@ -107,16 +102,24 @@ void rgp::BulletManager::drawBullets(BulletPool<MaxBullets>& pool, const float a
         };
 
         renderer.drawTexture(&destRect, bullet.texturePtr->getTexturePtr(), bullet.angle, BULLET_ALPHA);
+    }
 
 #ifndef NDEBUG
+    m_circleColliderBuffer.clear();
+    m_circleColliderBuffer.reserve(pool.activeCount);
+
+    for (size_t i = 0; i < pool.activeCount; ++i) {
+        const auto& bullet = pool.memoryPool[i];
+
+        const float renderX = std::lerp(bullet.previousPos.x, bullet.currentPos.x, alpha);
+        const float renderY = std::lerp(bullet.previousPos.y, bullet.currentPos.y, alpha);
+
         Circle lerpedCollider = bullet.collider;
         lerpedCollider.x = renderX + (bullet.getWidth() * 0.5f);
         lerpedCollider.y = renderY + (bullet.getHeight() * 0.5f);
         m_circleColliderBuffer.push_back(lerpedCollider);
-#endif
     }
 
-#ifndef NDEBUG
     renderer.drawCircleOutlinesBatch(m_circleColliderBuffer, Color{255, 0, 0, 100});
 #endif
 }

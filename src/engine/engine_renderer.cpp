@@ -42,7 +42,7 @@ rgp::RendererEngine::RendererEngine() {
         throw SDLException("Renderer initialization failed");
     }
 
-    if (!SDL_SetRenderVSync(m_renderer, 0))
+    if (!SDL_SetRenderVSync(m_renderer, 1))
         throw SDLException("VSync setting failed");
 
     if (!SDL_SetRenderLogicalPresentation(m_renderer, LOGICAL_WIDTH, LOGICAL_HEIGHT, SDL_LOGICAL_PRESENTATION_LETTERBOX))
@@ -139,15 +139,13 @@ void rgp::RendererEngine::drawCircleOutlinesBatch(const std::span<const Circle> 
     static constexpr size_t POINTS_PER_CIRCLE = CIRCLE_SEGMENTS + 1;
     m_circlePointsBuffer.resize(POINTS_PER_CIRCLE);
 
-    const size_t circleCount = circles.size();
-    for (size_t c = 0; c < circleCount; ++c) {
-        const auto& [x, y, r] = circles[c];
-
+    for (const auto& [x, y, r] : circles) {
         for (size_t i = 0; i < POINTS_PER_CIRCLE; ++i) {
             m_circlePointsBuffer[i].x = x + (m_unitCircleCache[i].x * r);
             m_circlePointsBuffer[i].y = y + (m_unitCircleCache[i].y * r);
         }
 
-        SDL_RenderLines(m_renderer, m_circlePointsBuffer.data(), static_cast<int>(POINTS_PER_CIRCLE));
+        if (!SDL_RenderLines(m_renderer, m_circlePointsBuffer.data(), POINTS_PER_CIRCLE)) [[unlikely]]
+            throw SDLException("Render lines for bulk circles failed");
     }
 }
