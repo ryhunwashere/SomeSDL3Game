@@ -88,7 +88,7 @@ template <size_t MaxBullets>
 void rgp::BulletManager::drawBullets(BulletPool<MaxBullets>& pool, const float alpha) {
     const auto& renderer = m_ctx.getRendererEngine();
 
-#if DEBUG_BUILD
+#ifndef NDEBUG
     m_circleColliderBuffer.clear();
     m_circleColliderBuffer.reserve(pool.activeCount);
 #endif
@@ -108,7 +108,7 @@ void rgp::BulletManager::drawBullets(BulletPool<MaxBullets>& pool, const float a
 
         renderer.drawTexture(&destRect, bullet.texturePtr->getTexturePtr(), bullet.angle, BULLET_ALPHA);
 
-#if DEBUG_BUILD
+#ifndef NDEBUG
         Circle lerpedCollider = bullet.collider;
         lerpedCollider.x = renderX + (bullet.getWidth() * 0.5f);
         lerpedCollider.y = renderY + (bullet.getHeight() * 0.5f);
@@ -116,7 +116,7 @@ void rgp::BulletManager::drawBullets(BulletPool<MaxBullets>& pool, const float a
 #endif
     }
 
-#if DEBUG_BUILD
+#ifndef NDEBUG
     renderer.drawCircleOutlinesBatch(m_circleColliderBuffer, Color{255, 0, 0, 100});
 #endif
 }

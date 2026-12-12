@@ -79,7 +79,7 @@ inline void rgp::RendererEngine::initCircleCache() {
         m_unitCircleCache[i] = {.x = std::cos(angle), .y = std::sin(angle)};
     }
     m_unitCircleCache[CIRCLE_SEGMENTS] = m_unitCircleCache[0];
-#if DEBUG_BUILD
+#ifndef NDEBUG
     m_circlePointsBuffer.reserve(64);
 #endif
 }

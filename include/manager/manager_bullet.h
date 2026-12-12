@@ -38,7 +38,7 @@ namespace rgp {
 
         BulletPool<MAX_PLAYER_BULLET_COUNT> m_playerPool{};
         BulletPool<MAX_ENEMY_BULLET_COUNT> m_enemyPool{};
-#if DEBUG_BUILD
+#ifndef NDEBUG
         std::vector<Circle> m_circleColliderBuffer{};
 #endif
         size_t m_activeBullets = 0;
