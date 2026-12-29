@@ -3,6 +3,7 @@
 #include <memory>
 
 #include "../asset/asset_font.h"
+#include "../asset/asset_pak.h"
 #include "../enum/enum_fonttype.h"
 
 namespace rgp {
@@ -11,7 +12,7 @@ namespace rgp {
 
     class FontFactory {
     public:
-        explicit FontFactory();
+        explicit FontFactory(PakFile& pak);
         ~FontFactory() = default;
 
         [[nodiscard]] auto getFont(FontType fontType) const -> Font*;
