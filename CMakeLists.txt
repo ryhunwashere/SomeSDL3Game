@@ -39,7 +39,6 @@ set(SOURCES
         src/asset/asset_texture.cpp
         src/asset/asset_audio.cpp
         src/asset/asset_track.cpp
-        src/asset/asset_pak.cpp
 
         src/factory/factory_font.cpp
         src/util/util_intersect.h
@@ -81,17 +80,11 @@ target_compile_definitions(${PROJECT_NAME} PRIVATE
 
 set(ASSET_SOURCE_DIR "${CMAKE_SOURCE_DIR}/asset")
 
-# Standalone asset packer (no SDL dependency)
-add_executable(pak_tool tools/pak_tool.cpp)
-target_include_directories(pak_tool PRIVATE "${CMAKE_SOURCE_DIR}/src/asset")
-
-add_dependencies(${PROJECT_NAME} pak_tool)
-
 add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
-        COMMAND $<TARGET_FILE:pak_tool>
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
         "${ASSET_SOURCE_DIR}"
-        "$<TARGET_FILE_DIR:${PROJECT_NAME}>/asset.pak"
-        COMMENT "Packing game assets into asset.pak"
+        "$<TARGET_FILE_DIR:${PROJECT_NAME}>/asset"
+        COMMENT "Copying game assets"
 )
 
 if(WIN32)

@@ -1,13 +1,11 @@
 #pragma once
-#include <SDL3/SDL.h>
+#include <string>
 #include <SDL3_mixer/SDL_mixer.h>
-
-#include "asset_stream.h"
 
 namespace rgp {
     class Audio {
     public:
-        explicit Audio(MIX_Mixer* mixer, const IOStreamHandle& audioStream);
+        explicit Audio(MIX_Mixer* mixer, std::string_view audioPath);
         ~Audio();
 
         [[nodiscard]] auto getAudioPtr() const -> MIX_Audio* { return m_audioPtr; }

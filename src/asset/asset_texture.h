@@ -1,14 +1,13 @@
 #pragma once
 #include <SDL3/SDL.h>
-
-#include "asset_stream.h"
+#include <string_view>
 
 namespace rgp {
     class RendererEngine;
 
     class Texture {
     public:
-        Texture(RendererEngine& renderer, IOStreamHandle pngStream);
+        Texture(RendererEngine& renderer, std::string_view texturePath);
         ~Texture();
 
         [[nodiscard]] auto getTexturePtr()      const -> SDL_Texture* { return m_texturePtr; }

@@ -7,17 +7,16 @@
 #include "../constant/constant.h"
 #include "../enum/enum_texture_type.h"
 
-rgp::TextureManager::TextureManager(RendererEngine& renderer, PakFile& pak) :
+rgp::TextureManager::TextureManager(RendererEngine& renderer) :
     m_renderer(renderer),
-    m_pak(pak),
-    m_textureNames([]() -> std::array<const char*, static_cast<size_t>(TextureType::Count)> {
+    m_texturePaths([]() -> std::array<const char*, static_cast<size_t>(TextureType::Count)> {
         std::array<const char*, static_cast<size_t>(TextureType::Count)> arr{};
 
-        arr[static_cast<size_t>(TextureType::PlayerOneSprite)]      = constant::asset::PLAYER_ONE_SPRITE;
-        arr[static_cast<size_t>(TextureType::EnemyOneSprite)]       = constant::asset::ENEMY_ONE_SPRITE;
-        arr[static_cast<size_t>(TextureType::PlayerOneBulletSprite)] = constant::asset::PLAYER_ONE_BULLET_SPRITE;
-        arr[static_cast<size_t>(TextureType::CircleBulletSprite)]   = constant::asset::CIRCLE_BULLET_SPRITE;
-        arr[static_cast<size_t>(TextureType::LevelOneBackground)]   = constant::asset::LEVEL_ONE_BACKGROUND;
+        arr[static_cast<size_t>(TextureType::PlayerOneSprite)] = constant::path::PLAYER_ONE_SPRITE_PATH;
+        arr[static_cast<size_t>(TextureType::EnemyOneSprite)] = constant::path::ENEMY_ONE_SPRITE_PATH;
+        arr[static_cast<size_t>(TextureType::PlayerOneBulletSprite)] = constant::path::PLAYER_ONE_BULLET_SPRITE_PATH;
+        arr[static_cast<size_t>(TextureType::CircleBulletSprite)] = constant::path::CIRCLE_BULLET_SPRITE_PATH;
+        arr[static_cast<size_t>(TextureType::LevelOneBackground)] = constant::path::LEVEL_ONE_BACKGROUND_IMG_PATH;
 
         return arr;
     }()) {}
@@ -31,7 +30,7 @@ auto rgp::TextureManager::getTexture(TextureType type) -> Texture* {
     }
 
     SDL_Log("Loading and caching texture: %zu", index);
-    m_textureCache[index] = std::make_unique<Texture>(m_renderer, m_pak.open(m_textureNames[index]));
+    m_textureCache[index] = std::make_unique<Texture>(m_renderer, m_texturePaths[index]);
     return m_textureCache[index].get();
 }
 

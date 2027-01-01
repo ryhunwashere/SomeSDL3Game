@@ -4,13 +4,12 @@
 #include <SDL3_mixer/SDL_mixer.h>
 
 #include "../asset/asset_audio.h"
-#include "../asset/asset_pak.h"
 #include "../enum/enum_audio_type.h"
 
 namespace rgp {
     class AudioManager {
     public:
-        explicit AudioManager(PakFile& pak);
+        explicit AudioManager();
         ~AudioManager();
 
         auto getAudio(AudioType type) -> Audio*;
@@ -20,8 +19,7 @@ namespace rgp {
 
     private:
         MIX_Mixer* m_mixer;
-        PakFile& m_pak;
-        const std::array<const char*, static_cast<size_t>(AudioType::Count)> m_audioNames;
+        const std::array<const char*, static_cast<size_t>(AudioType::Count)> m_audioPaths;
         std::array<std::unique_ptr<Audio>, static_cast<size_t>(AudioType::Count)> m_audioCache;
     };
 }

@@ -9,7 +9,7 @@
 
 #include "../constant/constant.h"
 
-rgp::AudioManager::AudioManager(PakFile& pak) :
+rgp::AudioManager::AudioManager() :
     m_mixer([]() -> MIX_Mixer* {
         if (!MIX_Init())
             throw SDLException("Failed to init SDL Mixer");
@@ -20,13 +20,12 @@ rgp::AudioManager::AudioManager(PakFile& pak) :
 
         return mixer;
     }()),
-    m_pak(pak),
-    m_audioNames([]() -> std::array<const char*, static_cast<size_t>(AudioType::Count)> {
+    m_audioPaths([]() -> std::array<const char*, static_cast<size_t>(AudioType::Count)> {
         std::array<const char*, static_cast<size_t>(AudioType::Count)> arr{};
 
-        arr[static_cast<size_t>(AudioType::PlayerShoot)]   = constant::asset::PLAYER_SHOOT_WAV;
-        arr[static_cast<size_t>(AudioType::MenuMusic)]     = constant::asset::MENU_MUSIC_MP3;
-        arr[static_cast<size_t>(AudioType::LevelOneMusic)] = constant::asset::LEVEL_ONE_MP3;
+        arr[static_cast<size_t>(AudioType::PlayerShoot)]    = constant::path::PLAYER_SHOOT_WAV_PATH;
+        arr[static_cast<size_t>(AudioType::MenuMusic)]      = constant::path::MENU_MUSIC_MP3_PATH;
+        arr[static_cast<size_t>(AudioType::LevelOneMusic)]  = constant::path::LEVEL_ONE_MP3_PATH;
 
         return arr;
     }())
@@ -50,7 +49,7 @@ auto rgp::AudioManager::getAudio(AudioType type) -> Audio* {
     }
 
     SDL_Log("Loading and caching audio: %zu", index);
-    m_audioCache[index] = std::make_unique<Audio>(m_mixer, m_pak.open(m_audioNames[index]));
+    m_audioCache[index] = std::make_unique<Audio>(m_mixer, m_audioPaths[index]);
     return m_audioCache[index].get();
 }
 

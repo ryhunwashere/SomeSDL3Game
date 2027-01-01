@@ -1,11 +1,12 @@
+#include <string>
 #include "asset_texture.h"
 
 #include "../except_sdl.h"
 #include "../engine/engine_renderer.h"
 
-rgp::Texture::Texture(RendererEngine& renderer, IOStreamHandle pngStream) :
-    m_texturePtr([&renderer, &pngStream]() -> SDL_Texture* {
-        SDL_Surface* surface = SDL_LoadPNG_IO(pngStream.get(), false);
+rgp::Texture::Texture(RendererEngine& renderer, std::string_view texturePath) :
+    m_texturePtr([&renderer, &texturePath]() -> SDL_Texture* {
+        SDL_Surface* surface = SDL_LoadPNG(texturePath.data());
         if (!surface)
             throw SDLException("Texture surface creation error");
 

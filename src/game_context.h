@@ -1,6 +1,4 @@
 #pragma once
-#include "asset/asset_pak.h"
-#include "constant/constant.h"
 #include "manager/manager_audio.h"
 #include "manager/manager_input.h"
 #include "engine/engine_renderer.h"
@@ -13,12 +11,7 @@
 namespace rgp {
     class GameContext {
     public:
-        GameContext() :
-            m_pakFile(constant::pak::PAK_FILE),
-            m_textEngine(m_rendererEngine),
-            m_fontFactory(m_pakFile),
-            m_textureManager(m_rendererEngine, m_pakFile),
-            m_audioManager(m_pakFile) {}
+        GameContext() : m_textEngine(m_rendererEngine), m_textureManager(m_rendererEngine) {}
 
         [[nodiscard]] auto getRendererEngine()  -> RendererEngine&  { return m_rendererEngine; }
         [[nodiscard]] auto getTextEngine()      -> TextEngine&      { return m_textEngine; }
@@ -30,9 +23,6 @@ namespace rgp {
         [[nodiscard]] auto getEventManager()    -> EventManager&    { return m_eventManager; }
 
     private:
-        // Declared first so it is destroyed last: streams opened from the pak
-        // (fonts keep theirs until the font closes) view this file's buffer.
-        PakFile         m_pakFile;
         RendererEngine  m_rendererEngine;
         TextEngine      m_textEngine;
         FontFactory     m_fontFactory;

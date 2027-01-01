@@ -1,15 +1,16 @@
 #include "asset_audio.h"
 
+#include <string>
 #include <SDL3/SDL_log.h>
 
 #include "../except_sdl.h"
 
-rgp::Audio::Audio(MIX_Mixer* mixer, const IOStreamHandle& audioStream) {
-    m_audioPtr = MIX_LoadAudio_IO(mixer, audioStream.get(), false, false);
+rgp::Audio::Audio(MIX_Mixer* mixer, const std::string_view audioPath) {
+    m_audioPtr = MIX_LoadAudio(mixer, audioPath.data(), false);
     if (!m_audioPtr)
         throw SDLException("Audio loading failure");
 
-    SDL_Log("Audio loaded");
+    SDL_Log("Audio loaded: %s", audioPath.data());
 }
 
 rgp::Audio::~Audio() {
