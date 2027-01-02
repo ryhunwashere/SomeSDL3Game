@@ -1,4 +1,6 @@
 #pragma once
+#include <memory>
+
 #include "scene.h"
 #include "../entity/entity_player.h"
 #include "../entity/entity_text.h"
@@ -33,8 +35,9 @@ namespace rgp {
 		SDL_Rect m_viewport;
 		Track m_music;
 		Circle m_circle;
-		Texture* m_backgroundImg;
+		std::shared_ptr<Texture> m_backgroundImg;
 		float m_enemyShootCooldownTimer = 0.0f;
 		bool m_isPaused = false;
+		EventManager::Subscription m_livesSubscription;
 	};
 }

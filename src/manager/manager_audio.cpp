@@ -33,23 +33,20 @@ rgp::AudioManager::AudioManager(AssetManager& assetManager) :
 {}
 
 rgp::AudioManager::~AudioManager() {
-    for (auto& audio : m_audioCache) {
-        if (audio) audio.reset();
-    }
-
     SDL_Log("Destroying mixer...");
     MIX_Quit();
 }
 
-auto rgp::AudioManager::getAudio(const AudioType type) -> Audio* {
+auto rgp::AudioManager::getAudio(const AudioType type) -> std::shared_ptr<Audio> {
     const auto index = static_cast<size_t>(type);
 
-    if (m_audioCache[index]) {
+    if (auto cachedAudio = m_audioCache[index].lock()) {
         SDL_Log("Loading audio from cache: %zu", index);
-        return m_audioCache[index].get();
+        return cachedAudio;
     }
 
-    SDL_Log("Loading and caching audio: %zu", index);
-    m_audioCache[index] = std::make_unique<Audio>(m_assetManager, m_mixer, "asset.bin", m_audioPaths[index]);
-    return m_audioCache[index].get();
+    SDL_Log("Loading audio: %zu", index);
+    auto audio = std::make_shared<Audio>(m_assetManager, m_mixer, "asset.bin", m_audioPaths[index]);
+    m_audioCache[index] = audio;
+    return audio;
 }

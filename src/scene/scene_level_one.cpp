@@ -36,7 +36,7 @@ rgp::LevelOneScene::LevelOneScene(GameContext& ctx) :
 
 	auto& eventMng = m_ctx.getEventManager();
 
-	eventMng.subscribe<event::PlayerLivesChangeEvent>([this](const auto& e) -> void {
+	m_livesSubscription = eventMng.subscribe<event::PlayerLivesChangeEvent>([this](const auto& e) -> void {
 		if (e.currentLives > 0) {
 			m_bulletMng.clearEnemyBullets();
 			m_player.setCurrentLives(e.currentLives);
@@ -58,8 +58,6 @@ rgp::LevelOneScene::LevelOneScene(GameContext& ctx) :
 
 rgp::LevelOneScene::~LevelOneScene() {
 	m_music.stop();
-	m_ctx.getTextureManager().unloadTexture(TextureType::PlayerOneSprite);
-	m_ctx.getTextureManager().unloadTexture(TextureType::LevelOneBackground);
 	SDL_Log("Level 1 scene unloaded.");
 }
 

@@ -21,7 +21,7 @@ rgp::SceneManager::SceneManager(GameContext& ctx)
 
 	m_fpsText->setColor(constant::color::WHITE_OPAQUE);
 
-	m_ctx.getEventManager().subscribe<event::SceneChangeEvent>([this](const event::SceneChangeEvent& event) {
+	m_sceneChangeSubscription = m_ctx.getEventManager().subscribe<event::SceneChangeEvent>([this](const event::SceneChangeEvent& event) {
 		changeScene(event.scene);
 	});
 

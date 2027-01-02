@@ -42,7 +42,7 @@ namespace rgp {
         BulletManager& m_bulletMng;
         GameContext& m_ctx;
         Circle m_collider;
-        Texture* m_texturePtr;
+        std::shared_ptr<Texture> m_texturePtr;
         float m_prevX = 0.0f;
         float m_prevY = 0.0f;
 

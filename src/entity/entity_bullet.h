@@ -1,4 +1,7 @@
 #pragma once
+#include <memory>
+#include <utility>
+
 #include "../asset/asset_texture.h"
 #include "entity.h"
 #include "../type/type_circle.h"
@@ -9,15 +12,15 @@ namespace rgp {
     struct BulletEntity final : Entity {
         Circle collider{};
         BulletBehaviour behaviour{BulletBehaviour::Linear};
-        Texture* texturePtr{nullptr};
+        std::shared_ptr<Texture> texturePtr;
         double angle{0.0};
         float timeAlive{0.0};
         float velocity{0.0};
         Vector2F currentPos{0.0f, 0.0f};
         Vector2F previousPos{0.0f, 0.0f};
 
-        BulletEntity(Texture* tex, const double angle, const float timeAlive, const float vel, const BulletBehaviour behaviour)
-            : behaviour(behaviour), texturePtr(tex), angle(angle), timeAlive(timeAlive), velocity(vel) {
+        BulletEntity(std::shared_ptr<Texture> tex, const double angle, const float timeAlive, const float vel, const BulletBehaviour behaviour)
+            : behaviour(behaviour), texturePtr(std::move(tex)), angle(angle), timeAlive(timeAlive), velocity(vel) {
             setSize(texturePtr->getWidth(), texturePtr->getHeight());
 
             const float radius = std::min(texturePtr->getWidth(), texturePtr->getHeight()) / 2.0f;

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cassert>
+#include <cstdint>
 #include <functional>
 #include <typeindex>
 #include <variant>
@@ -19,6 +20,26 @@
 namespace rgp {
     class EventManager {
     public:
+        class Subscription {
+        public:
+            Subscription() = default;
+            ~Subscription();
+
+            Subscription(const Subscription&)            = delete;
+            Subscription& operator=(const Subscription&) = delete;
+            Subscription(Subscription&& other) noexcept;
+            auto operator=(Subscription&& other) noexcept -> Subscription&;
+
+        private:
+            friend class EventManager;
+
+            Subscription(EventManager& manager, std::type_index typeId, uint64_t id) noexcept;
+
+            EventManager* m_manager = nullptr;
+            std::type_index m_typeId{typeid(void)};
+            uint64_t m_id = 0;
+        };
+
         EventManager();
         ~EventManager();
 
@@ -58,17 +79,23 @@ namespace rgp {
 
             if (it == m_listeners.end()) return;
 
-            for (const auto& callbackFn : it->second)
-                callbackFn(static_cast<const void*>(&concreteEvent));
+            for (const auto listeners = it->second; const auto& [id, callback] : listeners)
+                callback(static_cast<const void*>(&concreteEvent));
         }
 
         template <std::derived_from<event::Event> TEvent>
-        void subscribe(std::invocable<const TEvent&> auto&& callbackFn) {
-            m_listeners[std::type_index(typeid(TEvent))].push_back(
-                [callbackFn = std::forward<decltype(callbackFn)>(callbackFn)](const void* eventPtr) -> void {
+        auto subscribe(std::invocable<const TEvent&> auto&& callbackFn) -> Subscription {
+            const auto typeId = std::type_index(typeid(TEvent));
+            const auto id = m_nextListenerId++;
+
+            m_listeners[typeId].push_back(Listener{
+                .id = id,
+                .callback = [callbackFn = std::forward<decltype(callbackFn)>(callbackFn)](const void* eventPtr) -> void {
                     std::invoke(callbackFn, *static_cast<const TEvent*>(eventPtr));
                 }
-            );
+            });
+
+            return {*this, typeId, id};
         }
 
         auto processEvent(const SDL_Event& event) -> bool;
@@ -83,10 +110,17 @@ namespace rgp {
         >;
         using EventCallbackFn = std::function<void(const void*)>;
 
+        struct Listener {
+            uint64_t id;
+            EventCallbackFn callback;
+        };
+
         void dispatch(const EventVariant& eventVariant);
+        void removeListener(std::type_index typeId, uint64_t id);
 
         const uint32_t m_eventNum;
-        std::unordered_map<std::type_index, std::vector<EventCallbackFn>> m_listeners;
+        uint64_t m_nextListenerId = 1;
+        std::unordered_map<std::type_index, std::vector<Listener>> m_listeners;
 
         std::array<EventVariant, MAX_EVENTS> m_eventPool{};
         size_t m_poolIndex = 0;

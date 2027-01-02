@@ -14,7 +14,7 @@ namespace rgp {
         explicit AudioManager(AssetManager& assetManager);
         ~AudioManager();
 
-        auto getAudio(AudioType type) -> Audio*;
+        auto getAudio(AudioType type) -> std::shared_ptr<Audio>;
 
         [[nodiscard]] auto getMixer() const -> MIX_Mixer* { return m_mixer; }
 
@@ -22,6 +22,6 @@ namespace rgp {
         AssetManager& m_assetManager;
         MIX_Mixer* m_mixer;
         const std::array<const char*, static_cast<size_t>(AudioType::Count)> m_audioPaths;
-        std::array<std::unique_ptr<Audio>, static_cast<size_t>(AudioType::Count)> m_audioCache;
+        std::array<std::weak_ptr<Audio>, static_cast<size_t>(AudioType::Count)> m_audioCache;
     };
 }

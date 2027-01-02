@@ -8,11 +8,12 @@
 #include "../manager/manager_audio.h"
 
 rgp::Track::Track(AudioManager& audioManager, const AudioType type, const bool isLooping) :
+    m_audio(audioManager.getAudio(type)),
     m_trackPtr(MIX_CreateTrack(audioManager.getMixer())) {
     if (!m_trackPtr)
         throw SDLException("Track creation failure");
 
-    if (!MIX_SetTrackAudio(m_trackPtr, audioManager.getAudio(type)->getAudioPtr()))
+    if (!MIX_SetTrackAudio(m_trackPtr, m_audio->getAudioPtr()))
         throw SDLException("Set track audio failure");
 
     m_trackProps = SDL_CreateProperties();

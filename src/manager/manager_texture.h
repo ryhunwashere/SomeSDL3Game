@@ -14,13 +14,12 @@ namespace rgp {
         explicit TextureManager(RendererEngine& renderer, AssetManager& assetManager);
         ~TextureManager() = default;
 
-        auto getTexture(TextureType type) -> Texture*;
-        void unloadTexture(TextureType type);
+        auto getTexture(TextureType type) -> std::shared_ptr<Texture>;
 
     private:
         RendererEngine& m_renderer;
         AssetManager& m_assetManager;
         const std::array<const char*, static_cast<size_t>(TextureType::Count)> m_texturePaths;
-        std::array<std::unique_ptr<Texture>, static_cast<size_t>(TextureType::Count)> m_textureCache;
+        std::array<std::weak_ptr<Texture>, static_cast<size_t>(TextureType::Count)> m_textureCache;
     };
 }

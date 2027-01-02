@@ -22,22 +22,16 @@ rgp::TextureManager::TextureManager(RendererEngine& renderer, AssetManager& asse
         return arr;
     }()) {}
 
-auto rgp::TextureManager::getTexture(TextureType type) -> Texture* {
+auto rgp::TextureManager::getTexture(const TextureType type) -> std::shared_ptr<Texture> {
     const auto index = static_cast<size_t>(type);
 
-    if (m_textureCache[index]) {
+    if (auto cachedTexture = m_textureCache[index].lock()) {
         SDL_Log("Loading texture from cache: %zu", index);
-        return m_textureCache[index].get();
+        return cachedTexture;
     }
 
-    SDL_Log("Loading and caching texture: %zu", index);
-    m_textureCache[index] = std::make_unique<Texture>(m_assetManager, m_renderer, "asset.bin", m_texturePaths[index]);
-    return m_textureCache[index].get();
-}
-
-void rgp::TextureManager::unloadTexture(TextureType type) {
-    if (const auto index = static_cast<size_t>(type); m_textureCache[index]) {
-        SDL_Log("Unloading texture: %d", static_cast<int>(type));
-        m_textureCache[index].reset();
-    }
+    SDL_Log("Loading texture: %zu", index);
+    auto texture = std::make_shared<Texture>(m_assetManager, m_renderer, "asset.bin", m_texturePaths[index]);
+    m_textureCache[index] = texture;
+    return texture;
 }

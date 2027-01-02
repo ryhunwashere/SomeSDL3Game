@@ -1,7 +1,10 @@
 #pragma once
+#include <memory>
+
 #include <SDL3_mixer/SDL_mixer.h>
 
 namespace rgp {
+    class Audio;
     enum class AudioType;
     class AudioManager;
 
@@ -25,6 +28,7 @@ namespace rgp {
         void setGain(float gain) const;
 
     private:
+        std::shared_ptr<Audio> m_audio;
         MIX_Track* m_trackPtr;
         SDL_PropertiesID m_trackProps = 0;
     };

@@ -6,6 +6,7 @@
 #include "../entity/entity_text.h"
 #include "../scene/scene.h"
 #include "../enum/enum_scenetype.h"
+#include "manager_event.h"
 
 namespace rgp {
     class GameContext;
@@ -28,5 +29,6 @@ namespace rgp {
         std::unique_ptr<TextEntity> m_fpsText;
         static constexpr float s_alpha  = 0.01f;
         float m_smoothedFps             = 60.0f;
+        EventManager::Subscription m_sceneChangeSubscription;
     };
 }
