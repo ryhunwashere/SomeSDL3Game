@@ -1,5 +1,6 @@
 #pragma once
 #include <array>
+#include <span>
 #include <vector>
 
 #include "../entity/entity_bullet.h"
@@ -31,6 +32,15 @@ namespace rgp {
         void spawnEnemyBullet(const BulletEntity& bulletParams, Vector2F spawnPos);
 
         void clearEnemyBullets();
+
+        [[nodiscard]] auto getPlayerBullets() -> std::span<BulletEntity> {
+            return {m_playerPool.memoryPool.data(), m_playerPool.activeCount};
+        }
+        [[nodiscard]] auto getEnemyBullets() -> std::span<BulletEntity> {
+            return {m_enemyPool.memoryPool.data(), m_enemyPool.activeCount};
+        }
+        void removePlayerBullet(size_t index);
+        void removeEnemyBullet(size_t index);
 
     private:
         static constexpr float BULLET_ALPHA             = 0.8f;

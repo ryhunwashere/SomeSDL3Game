@@ -32,6 +32,20 @@ void rgp::BulletManager::clearEnemyBullets() {
     m_enemyPool.activeCount = 0;
 }
 
+void rgp::BulletManager::removePlayerBullet(const size_t index) {
+    if (index >= m_playerPool.activeCount) return;
+    --m_playerPool.activeCount;
+    if (index < m_playerPool.activeCount)
+        m_playerPool.memoryPool[index] = std::move(m_playerPool.memoryPool[m_playerPool.activeCount]);
+}
+
+void rgp::BulletManager::removeEnemyBullet(const size_t index) {
+    if (index >= m_enemyPool.activeCount) return;
+    --m_enemyPool.activeCount;
+    if (index < m_enemyPool.activeCount)
+        m_enemyPool.memoryPool[index] = std::move(m_enemyPool.memoryPool[m_enemyPool.activeCount]);
+}
+
 template <size_t MaxBullets>
 void rgp::BulletManager::spawnBullet(BulletPool<MaxBullets>& pool, const BulletEntity& params, Vector2F spawnPos) {
     if (pool.activeCount >= MaxBullets) [[unlikely]] return;

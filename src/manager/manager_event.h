@@ -16,6 +16,7 @@
 #include "../event/event_pause_state_change.h"
 #include "../event/event_player_lives_change.h"
 #include "../event/event_scene_change.h"
+#include "../event/event_scene_reload.h"
 
 namespace rgp {
     class EventManager {
@@ -105,6 +106,7 @@ namespace rgp {
         using EventVariant = std::variant<
             std::monostate,
             event::SceneChangeEvent,
+            event::SceneReloadEvent,
             event::PlayerLivesChangeEvent,
             event::PauseStateChangeEvent
         >;

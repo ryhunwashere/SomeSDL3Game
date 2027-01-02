@@ -1,0 +1,55 @@
+meta:
+  background: nareko
+  music: level1_music
+
+types:
+  fairy:
+    sprite: enemy1_sprite
+    hp: 3
+
+phases:
+  - id: wave1
+    cues:
+      - at: 0.5
+        spawn:
+          - type: fairy
+            position: [250, 100]
+            actions:
+              - moveTo: { to: [250, 260], duration: 1.2 }
+              - shoot: { count: 20, spread: 60, angle: 90, speed: 180, timeAlive: 10.0, times: 3, interval: 0.1 }
+              - wait: 0.5
+              - moveTo: { to: [250, 1150], duration: 2.5 }
+              - despawn: {}
+          - type: fairy
+            position: [250, 100]
+            delay: 0.1
+            actions:
+              - moveTo: { to: [750, 300], duration: 1.2 }
+              - shoot: { count: 20, spread: 60, angle: 90, speed: 180, timeAlive: 10.0, times: 3, interval: 0.1 }
+              - wait: 0.5
+              - moveTo: { to: [550, 1150], duration: 2.5 }
+              - despawn: {}
+    until:
+      - enemiesCleared: true
+
+  - id: wave2
+    cues:
+      - at: 0.5
+        spawn:
+          - type: fairy
+            position: [200, 100]
+            actions:
+              - moveTo: { to: [320, 280], duration: 1.0 }
+              - shoot: { count: 7, spread: 80, angle: 90, speed: 200, timeAlive: 4.0, times: 2, interval: 0.5 }
+              - wait: 1.0
+              - moveTo: { to: [200, 1150], duration: 2.5 }
+              - despawn: {}
+          - type: fairy
+            position: [600, 100]
+            delay: 0.5
+            actions:
+              - moveTo: { to: [480, 280], duration: 1.0 }
+              - shoot: { count: 7, spread: 80, angle: 90, speed: 200, timeAlive: 4.0, times: 2, interval: 0.5 }
+              - wait: 1.0
+              - moveTo: { to: [600, 1150], duration: 2.5 }
+              - despawn: {}

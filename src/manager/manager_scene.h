@@ -30,5 +30,6 @@ namespace rgp {
         static constexpr float s_alpha  = 0.01f;
         float m_smoothedFps             = 60.0f;
         EventManager::Subscription m_sceneChangeSubscription;
+        EventManager::Subscription m_sceneReloadSubscription;
     };
 }

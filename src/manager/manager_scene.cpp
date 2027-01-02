@@ -5,8 +5,9 @@
 #include <cassert>
 #include <format>
 
-#include "../scene/scene_level_one.h"
+#include "../scene/scene_level.h"
 #include "../scene/scene_main_menu.h"
+#include "../event/event_scene_reload.h"
 #include "../util/util_logger.h"
 
 rgp::SceneManager::SceneManager(GameContext& ctx)
@@ -17,12 +18,17 @@ rgp::SceneManager::SceneManager(GameContext& ctx)
 	};
 
 	m_sceneMap[SceneType::LevelOne] = [this] {
-		return std::make_unique<LevelOneScene>(m_ctx);
+		return std::make_unique<LevelScene>(m_ctx, LevelId::LevelOne, SceneType::LevelOne);
 	};
 
 	m_fpsText->setColor(constant::color::WHITE_OPAQUE);
 
 	m_sceneChangeSubscription = m_ctx.getEventManager().subscribe<event::SceneChangeEvent>([this](const event::SceneChangeEvent& event) {
+		changeScene(event.scene);
+	});
+
+	m_sceneReloadSubscription = m_ctx.getEventManager().subscribe<event::SceneReloadEvent>([this](const event::SceneReloadEvent& event) {
+		util::logging::log("Reloading scene from updated level script.");
 		changeScene(event.scene);
 	});
 

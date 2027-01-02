@@ -69,8 +69,8 @@ void rgp::EventManager::dispatch(const EventVariant& eventVariant) {
 
         if (it == m_listeners.end()) return;
 
-        const auto listeners = it->second;
-        for (const auto& [id, callback] : listeners)
+        for (const auto listeners = it->second;
+            const auto& [id, callback] : listeners)
             callback(static_cast<const void*>(&concreteEvent));
     }, eventVariant);
 }

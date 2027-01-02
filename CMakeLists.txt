@@ -11,6 +11,7 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
 find_package(SDL3 REQUIRED)
 find_package(SDL3_ttf REQUIRED)
 find_package(SDL3_mixer REQUIRED)
+find_package(yaml-cpp REQUIRED)
 
 set(BINARCHIVE_DIR "/home/raihan/CLionProjects/binarchive" CACHE PATH "Path to the binarchive repository")
 add_subdirectory("${BINARCHIVE_DIR}" "${CMAKE_BINARY_DIR}/binarchive" EXCLUDE_FROM_ALL)
@@ -27,6 +28,11 @@ set(SOURCES
         src/entity/entity_button.cpp
         src/entity/entity_enemy.cpp
 
+        src/level/level_script_parser.cpp
+        src/level/level_script_loader.cpp
+        src/level/level_timeline.cpp
+
+        src/manager/manager_enemy.cpp
         src/manager/manager_input.cpp
         src/manager/manager_texture.cpp
         src/manager/manager_audio.cpp
@@ -37,7 +43,7 @@ set(SOURCES
         src/manager/manager_asset.cpp
 
         src/scene/scene_main_menu.cpp
-        src/scene/scene_level_one.cpp
+        src/scene/scene_level.cpp
 
         src/asset/asset_font.cpp
         src/asset/asset_texture.cpp
@@ -62,7 +68,25 @@ SET(HEADERS
         include/interface/interface_updatable.h
 )
 
+add_executable(level_compiler tools/level_compiler/main.cpp src/level/level_script_parser.cpp)
+target_include_directories(level_compiler PRIVATE "${CMAKE_SOURCE_DIR}/src" "${CMAKE_SOURCE_DIR}/src/level")
+target_link_libraries(level_compiler PRIVATE yaml-cpp::yaml-cpp SDL3::SDL3)
+
+set(LEVEL_SCRIPT_SOURCE_DIR "${CMAKE_SOURCE_DIR}/asset/levels")
+set(LEVEL_SCRIPT_HEADER "${CMAKE_BINARY_DIR}/generated/level_scripts.generated.h")
+file(GLOB LEVEL_SCRIPT_FILES CONFIGURE_DEPENDS "${LEVEL_SCRIPT_SOURCE_DIR}/*.yml")
+file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/generated")
+
+add_custom_command(
+        OUTPUT "${LEVEL_SCRIPT_HEADER}"
+        COMMAND $<TARGET_FILE:level_compiler> "${LEVEL_SCRIPT_HEADER}" ${LEVEL_SCRIPT_FILES}
+        DEPENDS level_compiler ${LEVEL_SCRIPT_FILES}
+        COMMENT "Validating and embedding level scripts"
+)
+add_custom_target(embed_level_scripts DEPENDS "${LEVEL_SCRIPT_HEADER}")
+
 add_executable(${PROJECT_NAME} ${SOURCES} ${HEADERS})
+add_dependencies(${PROJECT_NAME} embed_level_scripts)
 
 target_include_directories(${PROJECT_NAME} PRIVATE
         "${CMAKE_SOURCE_DIR}/include"
@@ -79,11 +103,12 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
         SDL3::SDL3
         SDL3_ttf::SDL3_ttf
         SDL3_mixer::SDL3_mixer
+        yaml-cpp::yaml-cpp
         binarchive
 )
 
 target_compile_definitions(${PROJECT_NAME} PRIVATE
-        $<$<CONFIG:Debug>:_DEBUG;_CONSOLE>
+        $<$<CONFIG:Debug>:_DEBUG;_CONSOLE;LEVEL_SCRIPT_DIR="${LEVEL_SCRIPT_SOURCE_DIR}">
         $<$<CONFIG:Release>:NDEBUG;_CONSOLE>
 )
 
