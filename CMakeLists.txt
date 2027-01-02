@@ -88,13 +88,6 @@ set(ASSET_SOURCE_DIR "${CMAKE_SOURCE_DIR}/asset")
 
 add_dependencies(${PROJECT_NAME} binpackager)
 
-#add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
-#        COMMAND ${CMAKE_COMMAND} -E copy_directory
-#        "${ASSET_SOURCE_DIR}"
-#        "$<TARGET_FILE_DIR:${PROJECT_NAME}>/asset"
-#        COMMENT "Copying game assets"
-#)
-
 add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
         COMMAND $<TARGET_FILE:binpackager>
         "${ASSET_SOURCE_DIR}"
