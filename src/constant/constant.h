@@ -9,9 +9,9 @@ namespace rgp::constant {
         constexpr auto CIRCLE_BULLET_SPRITE_PATH        = "asset/circle_bullet.png";
         constexpr auto LEVEL_ONE_BACKGROUND_IMG_PATH    = "asset/nareko.png";
         constexpr auto ZEN_MARU_GOTHIC_MEDIUM_TTF_PATH  = "asset/ZenMaruGothic-Medium.ttf";
-        constexpr auto PLAYER_SHOOT_WAV_PATH            = "asset/player_shoot.wav";
-        constexpr auto MENU_MUSIC_MP3_PATH              = "asset/menu_music.mp3";
-        constexpr auto LEVEL_ONE_MP3_PATH               = "asset/level1_music.mp3";
+        constexpr auto PLAYER_SHOOT_WAV_PATH            = "player_shoot.wav";
+        constexpr auto MENU_MUSIC_MP3_PATH              = "menu_music.mp3";
+        constexpr auto LEVEL_ONE_MP3_PATH               = "level1_music.mp3";
     }
 
     namespace color {

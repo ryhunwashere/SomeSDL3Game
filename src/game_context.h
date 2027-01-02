@@ -5,15 +5,17 @@
 #include "engine/engine_text.h"
 #include "manager/manager_texture.h"
 #include "factory/factory_font.h"
+#include "manager/manager_asset.h"
 #include "manager/manager_time.h"
 #include "manager/manager_event.h"
 
 namespace rgp {
     class GameContext {
     public:
-        GameContext() : m_textEngine(m_rendererEngine), m_textureManager(m_rendererEngine) {}
+        GameContext() : m_textEngine(m_rendererEngine), m_textureManager(m_rendererEngine), m_audioManager(m_assetManager) {}
 
         [[nodiscard]] auto getRendererEngine()  -> RendererEngine&  { return m_rendererEngine; }
+        [[nodiscard]] auto getAssetManager()    -> AssetManager&    { return m_assetManager; }
         [[nodiscard]] auto getTextEngine()      -> TextEngine&      { return m_textEngine; }
         [[nodiscard]] auto getFontFactory()     -> FontFactory&     { return m_fontFactory; }
         [[nodiscard]] auto getAudioManager()    -> AudioManager&    { return m_audioManager; }
@@ -24,6 +26,7 @@ namespace rgp {
 
     private:
         RendererEngine  m_rendererEngine;
+        AssetManager    m_assetManager;
         TextEngine      m_textEngine;
         FontFactory     m_fontFactory;
         TextureManager  m_textureManager;

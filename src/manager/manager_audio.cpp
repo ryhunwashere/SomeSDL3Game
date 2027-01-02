@@ -9,7 +9,8 @@
 
 #include "../constant/constant.h"
 
-rgp::AudioManager::AudioManager() :
+rgp::AudioManager::AudioManager(AssetManager& assetManager) :
+    m_assetManager(assetManager),
     m_mixer([]() -> MIX_Mixer* {
         if (!MIX_Init())
             throw SDLException("Failed to init SDL Mixer");
@@ -40,7 +41,7 @@ rgp::AudioManager::~AudioManager() {
     MIX_Quit();
 }
 
-auto rgp::AudioManager::getAudio(AudioType type) -> Audio* {
+auto rgp::AudioManager::getAudio(const AudioType type) -> Audio* {
     const auto index = static_cast<size_t>(type);
 
     if (m_audioCache[index]) {
@@ -49,13 +50,6 @@ auto rgp::AudioManager::getAudio(AudioType type) -> Audio* {
     }
 
     SDL_Log("Loading and caching audio: %zu", index);
-    m_audioCache[index] = std::make_unique<Audio>(m_mixer, m_audioPaths[index]);
+    m_audioCache[index] = std::make_unique<Audio>(m_assetManager, m_mixer, "asset.bin", m_audioPaths[index]);
     return m_audioCache[index].get();
-}
-
-void rgp::AudioManager::unloadAudio(AudioType type) {
-    if (const auto index = static_cast<size_t>(type); m_audioCache[index]) {
-        SDL_Log("Unloading audio: %zu", index);
-        m_audioCache[index].reset();
-    }
 }

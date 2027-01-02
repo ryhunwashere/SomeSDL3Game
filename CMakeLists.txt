@@ -12,6 +12,9 @@ find_package(SDL3 REQUIRED)
 find_package(SDL3_ttf REQUIRED)
 find_package(SDL3_mixer REQUIRED)
 
+set(BINARCHIVE_DIR "/home/raihan/CLionProjects/binarchive" CACHE PATH "Path to the binarchive repository")
+add_subdirectory("${BINARCHIVE_DIR}" "${CMAKE_BINARY_DIR}/binarchive" EXCLUDE_FROM_ALL)
+
 set(SOURCES
         src/main.cpp
         src/game.cpp
@@ -31,6 +34,7 @@ set(SOURCES
         src/manager/manager_time.cpp
         src/manager/manager_event.cpp
         src/manager/manager_bullet.cpp
+        src/manager/manager_asset.cpp
 
         src/scene/scene_main_menu.cpp
         src/scene/scene_level_one.cpp
@@ -41,6 +45,7 @@ set(SOURCES
         src/asset/asset_track.cpp
 
         src/factory/factory_font.cpp
+
         src/util/util_intersect.h
         src/util/util_logger.h
         src/type/type_circle.h
@@ -71,6 +76,7 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
         SDL3::SDL3
         SDL3_ttf::SDL3_ttf
         SDL3_mixer::SDL3_mixer
+        binarchive
 )
 
 target_compile_definitions(${PROJECT_NAME} PRIVATE
@@ -80,11 +86,20 @@ target_compile_definitions(${PROJECT_NAME} PRIVATE
 
 set(ASSET_SOURCE_DIR "${CMAKE_SOURCE_DIR}/asset")
 
+add_dependencies(${PROJECT_NAME} binpackager)
+
 add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_directory
         "${ASSET_SOURCE_DIR}"
         "$<TARGET_FILE_DIR:${PROJECT_NAME}>/asset"
         COMMENT "Copying game assets"
+)
+
+add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
+        COMMAND $<TARGET_FILE:binpackager>
+        "${ASSET_SOURCE_DIR}"
+        "$<TARGET_FILE_DIR:${PROJECT_NAME}>/asset.bin"
+        COMMENT "Packing game assets into asset.bin with binpackager"
 )
 
 if(WIN32)

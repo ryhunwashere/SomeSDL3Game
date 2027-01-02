@@ -58,7 +58,6 @@ rgp::LevelOneScene::LevelOneScene(GameContext& ctx) :
 
 rgp::LevelOneScene::~LevelOneScene() {
 	m_music.stop();
-	m_ctx.getAudioManager().unloadAudio(AudioType::LevelOneMusic);
 	m_ctx.getTextureManager().unloadTexture(TextureType::PlayerOneSprite);
 	m_ctx.getTextureManager().unloadTexture(TextureType::LevelOneBackground);
 	SDL_Log("Level 1 scene unloaded.");

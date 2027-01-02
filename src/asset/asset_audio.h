@@ -3,9 +3,11 @@
 #include <SDL3_mixer/SDL_mixer.h>
 
 namespace rgp {
+    class AssetManager;
+
     class Audio {
     public:
-        explicit Audio(MIX_Mixer* mixer, std::string_view audioPath);
+        explicit Audio(AssetManager& assetManager, MIX_Mixer* mixer, std::string_view binPath, std::string_view audioPath);
         ~Audio();
 
         [[nodiscard]] auto getAudioPtr() const -> MIX_Audio* { return m_audioPtr; }
