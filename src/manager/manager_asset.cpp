@@ -5,10 +5,11 @@
 #include <SDL3/SDL_log.h>
 
 #include "../except_sdl.h"
+#include "../util/util_logger.h"
 
 rgp::AssetManager::LoadedArchive::~LoadedArchive() {
     if (archive)
-        SDL_Log("Asset bin unloaded: %s", path.c_str());
+        util::logging::log("Asset bin unloaded: %s", path.c_str());
 }
 
 rgp::AssetManager::AssetManager(std::filesystem::path binDirectory)
@@ -34,7 +35,7 @@ auto rgp::AssetManager::acquireArchive(const std::string_view binName) -> std::s
 
     if (const auto entry = m_archives.find(binName); entry != m_archives.end()) {
         if (auto existing = entry->second.lock()) {
-            SDL_Log("Using already loaded asset bin: %s", existing->path.c_str());
+            util::logging::log("Using already loaded asset bin: %s", existing->path.c_str());
             return existing;
         }
         m_archives.erase(entry);
@@ -43,7 +44,7 @@ auto rgp::AssetManager::acquireArchive(const std::string_view binName) -> std::s
     const auto path = m_binDirectory / std::filesystem::path(binName);
     const auto pathString = path.string();
 
-    SDL_Log("Loading asset bin: %s", pathString.c_str());
+    util::logging::log("Loading asset bin: %s", pathString.c_str());
 
     const auto fileStream = IOStreamHandle(SDL_IOFromFile(pathString.c_str(), "rb"));
     if (!fileStream)
@@ -75,7 +76,7 @@ auto rgp::AssetManager::acquireArchive(const std::string_view binName) -> std::s
         throw SDLException("Asset bin parse error: " + parsed.error());
 
     archive->archive.emplace(std::move(*parsed));
-    SDL_Log("Asset bin loaded: %s (%zu bytes, %zu entries)",
+    util::logging::log("Asset bin loaded: %s (%zu bytes, %zu entries)",
             pathString.c_str(), fileSize, archive->archive->entries().size());
     m_archives.emplace(std::string(binName), archive);
     return archive;

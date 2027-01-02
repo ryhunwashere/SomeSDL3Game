@@ -8,6 +8,7 @@
 #include <SDL3_mixer/SDL_mixer.h>
 
 #include "../constant/constant.h"
+#include "../util/util_logger.h"
 
 rgp::AudioManager::AudioManager(AssetManager& assetManager) :
     m_assetManager(assetManager),
@@ -33,7 +34,7 @@ rgp::AudioManager::AudioManager(AssetManager& assetManager) :
 {}
 
 rgp::AudioManager::~AudioManager() {
-    SDL_Log("Destroying mixer...");
+    util::logging::log("Destroying mixer...");
     MIX_Quit();
 }
 
@@ -41,11 +42,11 @@ auto rgp::AudioManager::getAudio(const AudioType type) -> std::shared_ptr<Audio>
     const auto index = static_cast<size_t>(type);
 
     if (auto cachedAudio = m_audioCache[index].lock()) {
-        SDL_Log("Loading audio from cache: %zu", index);
+        util::logging::log("Loading audio from cache: %zu", index);
         return cachedAudio;
     }
 
-    SDL_Log("Loading audio: %zu", index);
+    util::logging::log("Loading audio: %zu", index);
     const auto& [bin, path] = m_audioSources[index];
     auto audio = std::make_shared<Audio>(m_assetManager, m_mixer, bin, path);
     m_audioCache[index] = audio;

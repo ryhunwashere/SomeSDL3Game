@@ -6,6 +6,7 @@
 
 #include "../except_sdl.h"
 #include "../manager/manager_audio.h"
+#include "../util/util_logger.h"
 
 rgp::Track::Track(AudioManager& audioManager, const AudioType type, const bool isLooping) :
     m_audio(audioManager.getAudio(type)),
@@ -32,7 +33,7 @@ rgp::Track::~Track() {
     SDL_DestroyProperties(m_trackProps);
 
     const auto path = m_audio->getPath();
-    SDL_Log("Track destroyed: %.*s", static_cast<int>(path.size()), path.data());
+    util::logging::log("Track destroyed: %.*s", static_cast<int>(path.size()), path.data());
 }
 
 void rgp::Track::play() const {

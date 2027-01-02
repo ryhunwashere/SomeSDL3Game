@@ -6,6 +6,7 @@
 #include "../asset/asset_texture.h"
 #include "../constant/constant.h"
 #include "../enum/enum_texture_type.h"
+#include "../util/util_logger.h"
 
 rgp::TextureManager::TextureManager(RendererEngine& renderer, AssetManager& assetManager) :
     m_renderer(renderer),
@@ -26,11 +27,11 @@ auto rgp::TextureManager::getTexture(const TextureType type) -> std::shared_ptr<
     const auto index = static_cast<size_t>(type);
 
     if (auto cachedTexture = m_textureCache[index].lock()) {
-        SDL_Log("Loading texture from cache: %zu", index);
+        util::logging::log("Loading texture from cache: %zu", index);
         return cachedTexture;
     }
 
-    SDL_Log("Loading texture: %zu", index);
+    util::logging::log("Loading texture: %zu", index);
     const auto& [bin, path] = m_textureSources[index];
     auto texture = std::make_shared<Texture>(m_assetManager, m_renderer, bin, path);
     m_textureCache[index] = texture;

@@ -2,6 +2,7 @@
 #include <format>
 #include "scene_level_one.h"
 #include "../util/util_intersect.h"
+#include "../util/util_logger.h"
 
 rgp::LevelOneScene::LevelOneScene(GameContext& ctx) :
 	Scene(ctx),
@@ -53,12 +54,12 @@ rgp::LevelOneScene::LevelOneScene(GameContext& ctx) :
 	m_music.setGain(0.4f);
 	m_music.play();
 
-	SDL_Log("Level 1 scene loaded.");
+	util::logging::log("Level 1 scene loaded.");
 }
 
 rgp::LevelOneScene::~LevelOneScene() {
 	m_music.stop();
-	SDL_Log("Level 1 scene unloaded.");
+	util::logging::log("Level 1 scene unloaded.");
 }
 
 void rgp::LevelOneScene::update(const float) {

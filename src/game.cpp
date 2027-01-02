@@ -1,13 +1,14 @@
 #include <SDL3/SDL.h>
 
 #include "game.h"
+#include "util/util_logger.h"
 
 rgp::Game::Game() : m_sceneManager(m_ctx) {
-    SDL_Log("Game manager and subsystems initialized.");
+    util::logging::log("Game manager and subsystems initialized.");
 }
 
 rgp::Game::~Game() {
-    SDL_Log("Unloading game...");
+    util::logging::log("Unloading game...");
 }
 
 void rgp::Game::handleEvent(const SDL_Event* event) {

@@ -4,9 +4,10 @@
 
 #include "../game_context.h"
 #include "../constant/constant.h"
+#include "../util/util_logger.h"
 
 rgp::BulletManager::BulletManager(GameContext& ctx) : m_ctx(ctx) {
-    SDL_Log("Bullet manager loaded");
+    util::logging::log("Bullet manager loaded");
 }
 
 void rgp::BulletManager::fixedUpdate(const float fixedDt) {

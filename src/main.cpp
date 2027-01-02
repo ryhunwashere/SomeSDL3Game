@@ -4,18 +4,19 @@
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
 #include "game.h"
-
-#ifndef NDEBUG
-    #include "util/util_logger.h"
-#endif
+#include "util/util_logger.h"
 
 auto SDL_AppInit(void** appstate, [[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) -> SDL_AppResult {
+#ifndef NDEBUG
+    SDL_SetLogPriority(SDL_LOG_CATEGORY_APPLICATION, SDL_LOG_PRIORITY_DEBUG);
+#endif
+
     try {
         auto game = std::make_unique<rgp::Game>();
         *appstate = game.release();
         return SDL_APP_CONTINUE;
     } catch (const rgp::SDLException& err) {
-        SDL_Log("[ERROR] Init error: %s", err.what());
+        rgp::util::logging::logError("[ERROR] Init error: %s", err.what());
         return SDL_APP_FAILURE;
     }
 }
@@ -53,16 +54,12 @@ void SDL_AppQuit(void* appstate, const SDL_AppResult result) {
         game.reset();
     }
 
-    SDL_Log("Quitting game...");
+    rgp::util::logging::log("Quitting game...");
     SDL_Quit();
 
     if (result != SDL_APP_SUCCESS) {
-#ifndef NDEBUG
-        rgp::util::logging::logMessage(SDL_GetError());
-#else
-        SDL_Log("%s", SDL_GetError());
-#endif
+        rgp::util::logging::logError("%s", SDL_GetError());
     }
 
-    SDL_Log("App result: %s", result == SDL_APP_SUCCESS ? "SUCCESS" : "FAILED");
+    rgp::util::logging::log("App result: %s", result == SDL_APP_SUCCESS ? "SUCCESS" : "FAILED");
 }

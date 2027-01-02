@@ -2,6 +2,7 @@
 #include "../except_sdl.h"
 #include "../game_context.h"
 #include "../asset/asset_font.h"
+#include "../util/util_logger.h"
 
 rgp::TextEntity::TextEntity(
     GameContext& ctx,
@@ -19,14 +20,14 @@ rgp::TextEntity::TextEntity(
     if (!m_textPtr)
         throw SDLException("Failed to create Text Entity");
 
-    SDL_Log("Text Entity created. Text: %s", m_text.c_str());
+    util::logging::log("Text Entity created. Text: %s", m_text.c_str());
 }
 
 rgp::TextEntity::~TextEntity() {
     if (m_textPtr) {
         TTF_DestroyText(m_textPtr);
         m_textPtr = nullptr;
-        SDL_Log("Text Entity destroyed. Text: %s", m_text.c_str());
+        util::logging::log("Text Entity destroyed. Text: %s", m_text.c_str());
     }
 }
 

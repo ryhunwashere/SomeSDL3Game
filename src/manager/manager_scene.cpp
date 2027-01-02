@@ -7,6 +7,7 @@
 
 #include "../scene/scene_level_one.h"
 #include "../scene/scene_main_menu.h"
+#include "../util/util_logger.h"
 
 rgp::SceneManager::SceneManager(GameContext& ctx)
 : m_ctx(ctx), m_fpsText(std::make_unique<TextEntity>(m_ctx, FontType::ZenMaruMedium32Left, "FPS: "))
@@ -27,11 +28,11 @@ rgp::SceneManager::SceneManager(GameContext& ctx)
 
 	changeScene(SceneType::MainMenu);
 
-	SDL_Log("Scene manager loaded.");
+	util::logging::log("Scene manager loaded.");
 }
 
 rgp::SceneManager::~SceneManager() {
-	SDL_Log("Scene manager unloaded.");
+	util::logging::log("Scene manager unloaded.");
 }
 
 void rgp::SceneManager::changeScene(const SceneType targetScene) {

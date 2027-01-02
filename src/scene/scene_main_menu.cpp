@@ -3,6 +3,7 @@
 
 #include "../entity/entity_text.h"
 #include "../util/util_math.h"
+#include "../util/util_logger.h"
 
 constexpr float MIN_WIDTH = 200.0f;
 constexpr float MAX_WIDTH = 400.0f;
@@ -36,12 +37,12 @@ rgp::MainMenuScene::MainMenuScene(GameContext& ctx) : Scene(ctx),
     updateButtonColors();
     m_menuMusic.play();
 
-    SDL_Log("Main menu scene loaded.");
+    util::logging::log("Main menu scene loaded.");
 }
 
 rgp::MainMenuScene::~MainMenuScene() {
     m_menuMusic.stop();
-	SDL_Log("Main menu scene unloaded.");
+	util::logging::log("Main menu scene unloaded.");
 }
 
 void rgp::MainMenuScene::update(const float dt) {

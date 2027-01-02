@@ -4,6 +4,7 @@
 #include "../except_sdl.h"
 #include "../engine/engine_renderer.h"
 #include "../manager/manager_asset.h"
+#include "../util/util_logger.h"
 
 rgp::Texture::Texture(AssetManager& assetManager, RendererEngine& renderer, const std::string_view binPath, const std::string_view texturePath) :
     m_stream(assetManager.getStream(binPath, texturePath)),
@@ -25,7 +26,7 @@ rgp::Texture::Texture(AssetManager& assetManager, RendererEngine& renderer, cons
             || !SDL_SetTextureAlphaModFloat(texture, 1.0f))
             throw SDLException("Failed to set texture default color/alpha mod");
 
-        SDL_Log("Texture loaded: %.*s", static_cast<int>(texturePath.size()), texturePath.data());
+        util::logging::log("Texture loaded: %.*s", static_cast<int>(texturePath.size()), texturePath.data());
 
         return texture;
     }())
@@ -37,6 +38,6 @@ rgp::Texture::Texture(AssetManager& assetManager, RendererEngine& renderer, cons
 rgp::Texture::~Texture() {
     if (m_texturePtr) {
         SDL_DestroyTexture(m_texturePtr);
-        SDL_Log("Texture destroyed: %s", m_path.c_str());
+        util::logging::log("Texture destroyed: %s", m_path.c_str());
     }
 }

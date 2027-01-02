@@ -5,6 +5,7 @@
 #include <span>
 
 #include "../type/type_circle.h"
+#include "../util/util_logger.h"
 
 constexpr auto WINDOW_TITLE         = "This is a window";
 constexpr auto BLACK_OPAQUE_F       = rgp::constant::color::BLACK_OPAQUE_F;
@@ -29,7 +30,7 @@ rgp::RendererEngine::RendererEngine() {
     if (!m_window)
         throw SDLException("Window initialization failed");
 
-    SDL_Log("Window initialized at physical desktop resolution: %dx%d", physicalWidth, physicalHeight);
+    util::logging::log("Window initialized at physical desktop resolution: %dx%d", physicalWidth, physicalHeight);
 
     const SDL_PropertiesID props = SDL_CreateProperties();
     SDL_SetPointerProperty(props, SDL_PROP_RENDERER_CREATE_WINDOW_POINTER, m_window);
@@ -51,7 +52,7 @@ rgp::RendererEngine::RendererEngine() {
     if (!SDL_SetRenderDrawBlendMode(m_renderer, SDL_BLENDMODE_BLEND))
         throw SDLException("Set render blend mode error");
 
-    SDL_Log("Renderer initialized with a 1080p Logical Canvas.");
+    util::logging::log("Renderer initialized with a 1080p Logical Canvas.");
 
     initCircleCache();
 }
@@ -60,13 +61,13 @@ rgp::RendererEngine::~RendererEngine() {
     if (m_renderer) {
         SDL_DestroyRenderer(m_renderer);
         m_renderer = nullptr;
-        SDL_Log("Renderer unloaded.");
+        util::logging::log("Renderer unloaded.");
     }
 
     if (m_window) {
         SDL_DestroyWindow(m_window);
         m_window = nullptr;
-        SDL_Log("Window unloaded.");
+        util::logging::log("Window unloaded.");
     }
 }
 
