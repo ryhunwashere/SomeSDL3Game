@@ -2,15 +2,17 @@
 #include "asset_font.h"
 
 #include "../except_sdl.h"
+#include "../manager/manager_asset.h"
 
-rgp::Font::Font(const std::string_view fontPath, const float size, const TTF_HorizontalAlignment align)
-    : m_fontPtr(TTF_OpenFont(fontPath.data(), size)) {
+rgp::Font::Font(AssetManager& assetManager, const std::string_view binPath, const std::string_view fontPath, const float size, const TTF_HorizontalAlignment align)
+    : m_stream(assetManager.getStream(binPath, fontPath)),
+      m_fontPtr(TTF_OpenFontIO(m_stream.get(), false, size)) {
     if (!m_fontPtr)
         throw SDLException("Font failed to load");
 
     TTF_SetFontWrapAlignment(m_fontPtr, align);
 
-    SDL_Log("Font loaded. Path: %s | Size: %f", fontPath.data(), size);
+    SDL_Log("Font loaded: %.*s | Size: %f", static_cast<int>(fontPath.size()), fontPath.data(), size);
 }
 
 rgp::Font::~Font() {

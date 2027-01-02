@@ -12,7 +12,7 @@
 namespace rgp {
     class GameContext {
     public:
-        GameContext() : m_textEngine(m_rendererEngine), m_textureManager(m_rendererEngine, m_assetManager), m_audioManager(m_assetManager) {}
+        GameContext() : m_textEngine(m_rendererEngine), m_fontFactory(m_assetManager), m_textureManager(m_rendererEngine, m_assetManager), m_audioManager(m_assetManager) {}
 
         [[nodiscard]] auto getRendererEngine()  -> RendererEngine&  { return m_rendererEngine; }
         [[nodiscard]] auto getAssetManager()    -> AssetManager&    { return m_assetManager; }
