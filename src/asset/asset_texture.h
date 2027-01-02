@@ -2,8 +2,9 @@
 #include <SDL3/SDL.h>
 #include <string_view>
 
+#include "../manager/manager_asset.h"
+
 namespace rgp {
-    class AssetManager;
     class RendererEngine;
 
     class Texture {
@@ -19,6 +20,7 @@ namespace rgp {
         auto operator=(const Texture&) -> Texture&            = delete;
 
     private:
+        AssetManager::Stream m_stream;
         SDL_Texture* m_texturePtr;
         float m_textureWidth  = 0.0f;
         float m_textureHeight = 0.0f;

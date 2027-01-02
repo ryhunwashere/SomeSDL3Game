@@ -91,8 +91,8 @@ add_dependencies(${PROJECT_NAME} binpackager)
 add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
         COMMAND $<TARGET_FILE:binpackager>
         "${ASSET_SOURCE_DIR}"
-        "$<TARGET_FILE_DIR:${PROJECT_NAME}>/asset.bin"
-        COMMENT "Packing game assets into asset.bin with binpackager"
+        "$<TARGET_FILE_DIR:${PROJECT_NAME}>"
+        COMMENT "Packing game assets into multiple bins with binpackager"
 )
 
 if(WIN32)

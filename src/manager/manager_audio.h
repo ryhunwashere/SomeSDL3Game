@@ -19,9 +19,14 @@ namespace rgp {
         [[nodiscard]] auto getMixer() const -> MIX_Mixer* { return m_mixer; }
 
     private:
+        struct AudioSource {
+            const char* bin;
+            const char* path;
+        };
+
         AssetManager& m_assetManager;
         MIX_Mixer* m_mixer;
-        const std::array<const char*, static_cast<size_t>(AudioType::Count)> m_audioPaths;
+        const std::array<AudioSource, static_cast<size_t>(AudioType::Count)> m_audioSources;
         std::array<std::weak_ptr<Audio>, static_cast<size_t>(AudioType::Count)> m_audioCache;
     };
 }

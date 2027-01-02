@@ -2,9 +2,9 @@
 #include <string>
 #include <SDL3_mixer/SDL_mixer.h>
 
-namespace rgp {
-    class AssetManager;
+#include "../manager/manager_asset.h"
 
+namespace rgp {
     class Audio {
     public:
         explicit Audio(AssetManager& assetManager, MIX_Mixer* mixer, std::string_view binPath, std::string_view audioPath);
@@ -16,6 +16,7 @@ namespace rgp {
         Audio& operator=(const Audio&) = delete;
 
     private:
+        AssetManager::Stream m_stream;
         MIX_Audio* m_audioPtr;
     };
 }

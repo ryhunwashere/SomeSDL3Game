@@ -6,9 +6,9 @@
 #include "../except_sdl.h"
 #include "../manager/manager_asset.h"
 
-rgp::Audio::Audio(AssetManager& assetManager, MIX_Mixer* mixer, const std::string_view binPath, const std::string_view audioPath) {
-    const auto audioStream = assetManager.getStream(binPath, audioPath);
-    m_audioPtr = MIX_LoadAudio_IO(mixer, audioStream.get(), false, false);
+rgp::Audio::Audio(AssetManager& assetManager, MIX_Mixer* mixer, const std::string_view binPath, const std::string_view audioPath)
+    : m_stream(assetManager.getStream(binPath, audioPath)) {
+    m_audioPtr = MIX_LoadAudio_IO(mixer, m_stream.get(), false, false);
     if (!m_audioPtr)
         throw SDLException("Audio loading failure");
 

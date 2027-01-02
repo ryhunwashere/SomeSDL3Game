@@ -21,12 +21,12 @@ rgp::AudioManager::AudioManager(AssetManager& assetManager) :
 
         return mixer;
     }()),
-    m_audioPaths([]() -> std::array<const char*, static_cast<size_t>(AudioType::Count)> {
-        std::array<const char*, static_cast<size_t>(AudioType::Count)> arr{};
+    m_audioSources([]() -> std::array<AudioSource, static_cast<size_t>(AudioType::Count)> {
+        std::array<AudioSource, static_cast<size_t>(AudioType::Count)> arr{};
 
-        arr[static_cast<size_t>(AudioType::PlayerShoot)]    = constant::path::PLAYER_SHOOT_WAV_PATH;
-        arr[static_cast<size_t>(AudioType::MenuMusic)]      = constant::path::MENU_MUSIC_MP3_PATH;
-        arr[static_cast<size_t>(AudioType::LevelOneMusic)]  = constant::path::LEVEL_ONE_MP3_PATH;
+        arr[static_cast<size_t>(AudioType::PlayerShoot)] = {.bin = constant::bin::GLOBAL_GAMEPLAY, .path = constant::path::PLAYER_SHOOT_WAV_PATH};
+        arr[static_cast<size_t>(AudioType::MenuMusic)]   = {.bin = constant::bin::MENU, .path = constant::path::MENU_MUSIC_MP3_PATH};
+        arr[static_cast<size_t>(AudioType::LevelOneMusic)]= {.bin = constant::bin::LEVEL_ONE, .path = constant::path::LEVEL_ONE_MP3_PATH};
 
         return arr;
     }())
@@ -46,7 +46,8 @@ auto rgp::AudioManager::getAudio(const AudioType type) -> std::shared_ptr<Audio>
     }
 
     SDL_Log("Loading audio: %zu", index);
-    auto audio = std::make_shared<Audio>(m_assetManager, m_mixer, "asset.bin", m_audioPaths[index]);
+    const auto& [bin, path] = m_audioSources[index];
+    auto audio = std::make_shared<Audio>(m_assetManager, m_mixer, bin, path);
     m_audioCache[index] = audio;
     return audio;
 }

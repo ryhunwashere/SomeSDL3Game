@@ -17,9 +17,14 @@ namespace rgp {
         auto getTexture(TextureType type) -> std::shared_ptr<Texture>;
 
     private:
+        struct TextureSource {
+            const char* bin;
+            const char* path;
+        };
+
         RendererEngine& m_renderer;
         AssetManager& m_assetManager;
-        const std::array<const char*, static_cast<size_t>(TextureType::Count)> m_texturePaths;
+        const std::array<TextureSource, static_cast<size_t>(TextureType::Count)> m_textureSources;
         std::array<std::weak_ptr<Texture>, static_cast<size_t>(TextureType::Count)> m_textureCache;
     };
 }

@@ -2,7 +2,14 @@
 
 #include <utility>
 
+#include <SDL3/SDL_log.h>
+
 #include "../except_sdl.h"
+
+rgp::AssetManager::LoadedArchive::~LoadedArchive() {
+    if (archive)
+        SDL_Log("Asset bin unloaded: %s", path.c_str());
+}
 
 rgp::AssetManager::AssetManager(std::filesystem::path binDirectory)
     : m_binDirectory(std::move(binDirectory)) {}
@@ -26,13 +33,17 @@ auto rgp::AssetManager::acquireArchive(const std::string_view binName) -> std::s
         throw SDLException("Asset bin name is empty");
 
     if (const auto entry = m_archives.find(binName); entry != m_archives.end()) {
-        if (auto existing = entry->second.lock())
+        if (auto existing = entry->second.lock()) {
+            SDL_Log("Using already loaded asset bin: %s", existing->path.c_str());
             return existing;
+        }
         m_archives.erase(entry);
     }
 
     const auto path = m_binDirectory / std::filesystem::path(binName);
     const auto pathString = path.string();
+
+    SDL_Log("Loading asset bin: %s", pathString.c_str());
 
     const auto fileStream = IOStreamHandle(SDL_IOFromFile(pathString.c_str(), "rb"));
     if (!fileStream)
@@ -48,6 +59,7 @@ auto rgp::AssetManager::acquireArchive(const std::string_view binName) -> std::s
 
     // Allocate the archive first and parse in place so Archive's spans stay valid.
     auto archive = std::make_shared<LoadedArchive>();
+    archive->path = pathString;
     archive->data.resize(fileSize);
 
     size_t readOffset = 0;
@@ -63,6 +75,8 @@ auto rgp::AssetManager::acquireArchive(const std::string_view binName) -> std::s
         throw SDLException("Asset bin parse error: " + parsed.error());
 
     archive->archive.emplace(std::move(*parsed));
+    SDL_Log("Asset bin loaded: %s (%zu bytes, %zu entries)",
+            pathString.c_str(), fileSize, archive->archive->entries().size());
     m_archives.emplace(std::string(binName), archive);
     return archive;
 }

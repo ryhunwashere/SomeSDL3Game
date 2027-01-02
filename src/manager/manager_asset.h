@@ -15,6 +15,9 @@
 namespace rgp {
     class AssetManager {
         struct LoadedArchive {
+            ~LoadedArchive();
+
+            std::string path;
             std::vector<std::byte> data;
             std::optional<binarchive::Archive> archive;
         };

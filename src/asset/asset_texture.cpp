@@ -6,9 +6,9 @@
 #include "../manager/manager_asset.h"
 
 rgp::Texture::Texture(AssetManager& assetManager, RendererEngine& renderer, const std::string_view binPath, const std::string_view texturePath) :
-    m_texturePtr([&assetManager, &renderer, &texturePath, &binPath]() -> SDL_Texture* {
-        const auto textureStream = assetManager.getStream(binPath, texturePath);
-        SDL_Surface* surface = SDL_LoadPNG_IO(textureStream.get(), false);
+    m_stream(assetManager.getStream(binPath, texturePath)),
+    m_texturePtr([this, &renderer, &texturePath]() -> SDL_Texture* {
+        SDL_Surface* surface = SDL_LoadPNG_IO(m_stream.get(), false);
         if (!surface)
             throw SDLException("Texture surface creation error");
 

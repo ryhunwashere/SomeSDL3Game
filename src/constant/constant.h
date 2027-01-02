@@ -2,6 +2,13 @@
 #include "../type/type_color.h"
 
 namespace rgp::constant {
+    namespace bin {
+        constexpr auto GLOBAL             = "global.bin";
+        constexpr auto GLOBAL_GAMEPLAY    = "global_gameplay.bin";
+        constexpr auto LEVEL_ONE          = "level1.bin";
+        constexpr auto MENU               = "menu.bin";
+    }
+
     namespace path {
         constexpr auto PLAYER_ONE_SPRITE_PATH           = "player1_sprite.png";
         constexpr auto ENEMY_ONE_SPRITE_PATH            = "enemy1_sprite.png";

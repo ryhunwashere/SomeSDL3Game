@@ -10,14 +10,14 @@
 rgp::TextureManager::TextureManager(RendererEngine& renderer, AssetManager& assetManager) :
     m_renderer(renderer),
     m_assetManager(assetManager),
-    m_texturePaths([]() -> std::array<const char*, static_cast<size_t>(TextureType::Count)> {
-        std::array<const char*, static_cast<size_t>(TextureType::Count)> arr{};
+    m_textureSources([]() -> std::array<TextureSource, static_cast<size_t>(TextureType::Count)> {
+        std::array<TextureSource, static_cast<size_t>(TextureType::Count)> arr{};
 
-        arr[static_cast<size_t>(TextureType::PlayerOneSprite)] = constant::path::PLAYER_ONE_SPRITE_PATH;
-        arr[static_cast<size_t>(TextureType::EnemyOneSprite)] = constant::path::ENEMY_ONE_SPRITE_PATH;
-        arr[static_cast<size_t>(TextureType::PlayerOneBulletSprite)] = constant::path::PLAYER_ONE_BULLET_SPRITE_PATH;
-        arr[static_cast<size_t>(TextureType::CircleBulletSprite)] = constant::path::CIRCLE_BULLET_SPRITE_PATH;
-        arr[static_cast<size_t>(TextureType::LevelOneBackground)] = constant::path::LEVEL_ONE_BACKGROUND_IMG_PATH;
+        arr[static_cast<size_t>(TextureType::PlayerOneSprite)] = {.bin = constant::bin::GLOBAL_GAMEPLAY, .path = constant::path::PLAYER_ONE_SPRITE_PATH};
+        arr[static_cast<size_t>(TextureType::EnemyOneSprite)] = {.bin = constant::bin::GLOBAL_GAMEPLAY, .path = constant::path::ENEMY_ONE_SPRITE_PATH};
+        arr[static_cast<size_t>(TextureType::PlayerOneBulletSprite)] = {.bin = constant::bin::GLOBAL_GAMEPLAY, .path = constant::path::PLAYER_ONE_BULLET_SPRITE_PATH};
+        arr[static_cast<size_t>(TextureType::CircleBulletSprite)] = {.bin = constant::bin::GLOBAL_GAMEPLAY, .path = constant::path::CIRCLE_BULLET_SPRITE_PATH};
+        arr[static_cast<size_t>(TextureType::LevelOneBackground)] = {.bin = constant::bin::LEVEL_ONE, .path = constant::path::LEVEL_ONE_BACKGROUND_IMG_PATH};
 
         return arr;
     }()) {}
@@ -31,7 +31,8 @@ auto rgp::TextureManager::getTexture(const TextureType type) -> std::shared_ptr<
     }
 
     SDL_Log("Loading texture: %zu", index);
-    auto texture = std::make_shared<Texture>(m_assetManager, m_renderer, "asset.bin", m_texturePaths[index]);
+    const auto& [bin, path] = m_textureSources[index];
+    auto texture = std::make_shared<Texture>(m_assetManager, m_renderer, bin, path);
     m_textureCache[index] = texture;
     return texture;
 }
