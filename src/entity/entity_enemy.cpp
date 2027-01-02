@@ -54,7 +54,7 @@ void rgp::EnemyEntity::resetForPhase(const int hp) {
 
 void rgp::EnemyEntity::fixedUpdate(const float) {}
 
-void rgp::EnemyEntity::tick(const float fixedDt, SignalBoard& signals) {
+void rgp::EnemyEntity::tick(const float fixedDt, SignalBoard& signals, const Vector2F playerPosition) {
     m_prevX = m_x;
     m_prevY = m_y;
 
@@ -67,7 +67,7 @@ void rgp::EnemyEntity::tick(const float fixedDt, SignalBoard& signals) {
         size_t safety = 0;
         while (job.index < job.actions.size() && safety < job.actions.size() * 4) {
             const size_t before = job.index;
-            executeAction(job, job.actions[job.index], fixedDt, signals);
+            executeAction(job, job.actions[job.index], fixedDt, signals, playerPosition);
             if (job.index == before) break;
             ++safety;
         }
@@ -83,7 +83,12 @@ void rgp::EnemyEntity::tick(const float fixedDt, SignalBoard& signals) {
     });
 }
 
-auto rgp::EnemyEntity::executeAction(Job& job, const Action& action, const float fixedDt, SignalBoard& signals) -> void {
+auto rgp::EnemyEntity::executeAction(
+    Job& job,
+    const Action& action,
+    const float fixedDt,
+    SignalBoard& signals,
+    const Vector2F playerPosition) -> void {
     switch (action.kind) {
         case ActionKind::Wait: {
             job.elapsed += fixedDt;
@@ -107,14 +112,14 @@ auto rgp::EnemyEntity::executeAction(Job& job, const Action& action, const float
         case ActionKind::Shoot: {
             if (!job.started) {
                 job.started = true;
-                fireVolley(action.shoot);
+                fireVolley(action.shoot, playerPosition);
                 job.fired = 1;
                 job.fireTimer = action.shoot.interval;
                 if (job.fired >= action.shoot.times) advance(job);
             } else {
                 job.fireTimer -= fixedDt;
                 if (job.fireTimer <= 0.0f) {
-                    fireVolley(action.shoot);
+                    fireVolley(action.shoot, playerPosition);
                     ++job.fired;
                     job.fireTimer += action.shoot.interval;
                     if (job.fired >= action.shoot.times) advance(job);
@@ -147,12 +152,19 @@ void rgp::EnemyEntity::advance(Job& job) {
     job.started = false;
 }
 
-void rgp::EnemyEntity::fireVolley(const ShootParams& params) const {
+void rgp::EnemyEntity::fireVolley(const ShootParams& params, const Vector2F playerPosition) const {
     const auto bulletTexture = m_ctx.getTextureManager().getTexture(TextureType::CircleBulletSprite);
     BulletEntity bullet(bulletTexture, 0.0, params.timeAlive, params.speed, BulletBehaviour::Linear);
     bullet.collider.r *= BULLET_COLLIDER_SCALE;
 
     const auto center = getCenter();
+    float baseAngle = params.angle;
+    if (params.aim == ShootAim::Player) {
+        const float dx = playerPosition.x - center.x;
+        const float dy = playerPosition.y - center.y;
+        baseAngle = static_cast<float>(std::atan2(dy, dx) * (180.0 / std::numbers::pi));
+    }
+
     const float halfWidth = bullet.getWidth() / 2.0f;
     const float halfHeight = bullet.getHeight() / 2.0f;
 
@@ -162,7 +174,7 @@ void rgp::EnemyEntity::fireVolley(const ShootParams& params) const {
             : -params.spread / 2.0f + params.spread * static_cast<float>(i) / static_cast<float>(params.count - 1);
 
         BulletEntity spawned = bullet;
-        spawned.angle = static_cast<double>(params.angle + offset);
+        spawned.angle = static_cast<double>(baseAngle + offset);
         m_bulletMng.spawnEnemyBullet(spawned, {center.x - halfWidth, center.y - halfHeight});
     }
 }

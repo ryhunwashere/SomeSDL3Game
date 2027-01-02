@@ -63,7 +63,7 @@ Each action is a single-key map, executed sequentially per enemy.
 | --- | --- | --- |
 | `wait: 0.5` | seconds | Wait before continuing. |
 | `moveTo: {to: [x, y], duration: 1.0}` | target, seconds | Linear movement to a point. |
-| `shoot: {...}` | `count`, `spread`, `angle`, `speed`, `timeAlive`, `times`, `interval` | Fires `times` volleys of `count` bullets in a fan of `spread` degrees centered on `angle` (90 = down), `interval` seconds apart. Defaults: count 1, spread 0, angle 90, speed 200, timeAlive 5, times 1, interval 0.2. |
+| `shoot: {...}` | `count`, `spread`, `aim`, `angle`, `speed`, `timeAlive`, `times`, `interval` | Fires `times` volleys of `count` bullets in a fan of `spread` degrees centered on `angle` (90 = down), `interval` seconds apart. Defaults: count 1, spread 0, aim `fixed`, angle 90 (0 when `aim: player`), speed 200, timeAlive 5, times 1, interval 0.2. With `aim: player`, each volley aims at the player's current position; `angle` cannot be used together with it. |
 | `despawn: {}` | — | Removes the enemy. |
 | `emit: name` | signal name | Raises a signal immediately. |
 | `waitSignal: name` | signal name | Blocks until the signal is raised (set by code or `emit`). |

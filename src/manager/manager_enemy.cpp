@@ -38,9 +38,9 @@ void rgp::EnemyManager::addActions(EnemyEntity& enemy, std::vector<Action> actio
     enemy.addJob(std::move(actions));
 }
 
-void rgp::EnemyManager::fixedUpdate(const float fixedDt, SignalBoard& signals) {
+void rgp::EnemyManager::fixedUpdate(const float fixedDt, SignalBoard& signals, const Vector2F playerPosition) {
     for (const auto& enemy : m_enemies)
-        enemy->tick(fixedDt, signals);
+        enemy->tick(fixedDt, signals, playerPosition);
 
     std::erase_if(m_enemies, [](const std::unique_ptr<EnemyEntity>& enemy) -> bool {
         return !enemy->isAlive() && !enemy->isPersistent();

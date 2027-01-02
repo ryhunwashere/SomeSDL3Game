@@ -114,7 +114,7 @@ void rgp::LevelScene::fixedUpdate(const float fixedDt) {
 
     if (worldFrozen) return;
 
-    m_enemyMng.fixedUpdate(worldDeltaTime, m_signals);
+    m_enemyMng.fixedUpdate(worldDeltaTime, m_signals, m_player.getCenter());
     m_enemyMng.resolvePlayerBulletHits(m_bulletMng);
 
     const auto enemyBullets = m_bulletMng.getEnemyBullets();

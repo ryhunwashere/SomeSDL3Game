@@ -24,7 +24,7 @@ namespace rgp {
         void draw(float alpha) override;
 
         void addJob(std::vector<Action> actions);
-        void tick(float fixedDt, SignalBoard& signals);
+        void tick(float fixedDt, SignalBoard& signals, Vector2F playerPosition);
         void takeDamage(int amount);
         void resetForPhase(int hp);
         void syncPrevious();
@@ -50,8 +50,8 @@ namespace rgp {
         };
 
         static void advance(Job& job) ;
-        void fireVolley(const ShootParams& params) const;
-        auto executeAction(Job& job, const Action& action, float fixedDt, SignalBoard& signals) -> void;
+        void fireVolley(const ShootParams& params, Vector2F playerPosition) const;
+        auto executeAction(Job& job, const Action& action, float fixedDt, SignalBoard& signals, Vector2F playerPosition) -> void;
 
         std::optional<std::string> m_id;
         bool m_persist = false;

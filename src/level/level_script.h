@@ -25,9 +25,12 @@ namespace rgp {
         int hp = 1;
     };
 
+    enum class ShootAim : uint8_t { Fixed, Player };
+
     struct ShootParams {
         int count = 1;
         float spread = 0.0f;
+        ShootAim aim = ShootAim::Fixed;
         float angle = 90.0f;
         float speed = 200.0f;
         float timeAlive = 5.0f;

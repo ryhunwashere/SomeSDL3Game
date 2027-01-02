@@ -21,7 +21,7 @@ namespace rgp {
         [[nodiscard]] auto find(std::string_view id) const -> EnemyEntity*;
         static void addActions(EnemyEntity& enemy, std::vector<Action> actions);
 
-        void fixedUpdate(float fixedDt, SignalBoard& signals);
+        void fixedUpdate(float fixedDt, SignalBoard& signals, Vector2F playerPosition);
         void resolvePlayerBulletHits(BulletManager& bulletManager) const;
         void clear(bool keepPersistent);
         void draw(float alpha) override;

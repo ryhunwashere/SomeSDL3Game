@@ -46,7 +46,18 @@ namespace rgp {
             ShootParams params{};
             if (node["count"]) params.count = node["count"].as<int>();
             if (node["spread"]) params.spread = node["spread"].as<float>();
-            if (node["angle"]) params.angle = node["angle"].as<float>();
+            if (node["aim"]) {
+                const auto aim = node["aim"].as<std::string>();
+                if (aim == "fixed") params.aim = ShootAim::Fixed;
+                else if (aim == "player") params.aim = ShootAim::Player;
+                else fail(node["aim"], sourceName, "Unknown shoot aim '" + aim + "' (expected 'fixed' or 'player')");
+                if (params.aim == ShootAim::Player) params.angle = 0.0f;
+            }
+            if (node["angle"]) {
+                if (params.aim == ShootAim::Player)
+                    fail(node["angle"], sourceName, "'shoot.angle' cannot be used with 'aim: player'");
+                params.angle = node["angle"].as<float>();
+            }
             if (node["speed"]) params.speed = node["speed"].as<float>();
             if (node["timeAlive"]) params.timeAlive = node["timeAlive"].as<float>();
             if (node["times"]) params.times = node["times"].as<int>();

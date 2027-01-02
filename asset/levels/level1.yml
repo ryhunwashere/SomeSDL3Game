@@ -13,22 +13,31 @@ phases:
       - at: 0.5
         spawn:
           - type: fairy
-            position: [250, 100]
+            position: [ 250, 0 ]
             actions:
-              - moveTo: { to: [250, 260], duration: 1.2 }
+              - moveTo: { to: [250, 250], duration: 2.0 }
               - shoot: { count: 20, spread: 60, angle: 90, speed: 180, timeAlive: 10.0, times: 3, interval: 0.1 }
               - wait: 0.5
               - moveTo: { to: [250, 1150], duration: 2.5 }
               - despawn: {}
           - type: fairy
-            position: [250, 100]
-            delay: 0.1
+            position: [ 500, 0 ]
             actions:
-              - moveTo: { to: [750, 300], duration: 1.2 }
+              - moveTo: { to: [ 500, 250 ], duration: 1.0 }
               - shoot: { count: 20, spread: 60, angle: 90, speed: 180, timeAlive: 10.0, times: 3, interval: 0.1 }
               - wait: 0.5
-              - moveTo: { to: [550, 1150], duration: 2.5 }
-              - despawn: {}
+              - moveTo: { to: [ 500, 800 ], duration: 1 }
+              - shoot: { count: 20, spread: 20, aim: player, speed: 180, timeAlive: 10.0, times: 3, interval: 0.1 }
+              - moveTo: { to: [ 500, 0 ], duration: 1 }
+              - despawn: { }
+          - type: fairy
+            position: [ 750, 0 ]
+            actions:
+              - moveTo: { to: [ 750, 250 ], duration: 2.0 }
+              - shoot: { count: 20, spread: 60, angle: 90, speed: 180, timeAlive: 10.0, times: 3, interval: 0.1 }
+              - wait: 0.5
+              - moveTo: { to: [ 750, 1150 ], duration: 2.5 }
+              - despawn: { }
     until:
       - enemiesCleared: true
 
