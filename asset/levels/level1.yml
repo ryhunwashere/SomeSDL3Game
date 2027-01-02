@@ -28,7 +28,8 @@ phases:
               - wait: 0.5
               - moveTo: { to: [ 500, 800 ], duration: 1 }
               - shoot: { count: 20, spread: 20, aim: player, speed: 180, timeAlive: 10.0, times: 3, interval: 0.1 }
-              - moveTo: { to: [ 500, 0 ], duration: 1 }
+              - wait: 0.5
+              - moveToPlayer: { mode: homing, speed: 400, timeout: 3.0 }
               - despawn: { }
           - type: fairy
             position: [ 750, 0 ]

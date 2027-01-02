@@ -47,6 +47,7 @@ namespace rgp {
             int fired = 0;
             bool started = false;
             Vector2F startPosition{};
+            Vector2F targetPosition{};
         };
 
         static void advance(Job& job) ;

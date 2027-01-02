@@ -95,6 +95,36 @@ namespace rgp {
                 action.duration = value["duration"].as<float>();
                 if (action.duration <= 0.0f)
                     fail(value, sourceName, "'moveTo.duration' must be positive");
+            } else if (key == "moveToPlayer") {
+                action.kind = ActionKind::MoveToPlayer;
+                if (!value.IsMap())
+                    fail(value, sourceName, "Expected a map for 'moveToPlayer'");
+                if (value["mode"]) {
+                    const auto mode = value["mode"].as<std::string>();
+                    if (mode == "linear") action.moveMode = MoveMode::Linear;
+                    else if (mode == "homing") action.moveMode = MoveMode::Homing;
+                    else fail(value["mode"], sourceName, "Unknown moveToPlayer mode '" + mode + "' (expected 'linear' or 'homing')");
+                }
+                if (action.moveMode == MoveMode::Linear) {
+                    if (!value["duration"])
+                        fail(value, sourceName, "Linear 'moveToPlayer' needs 'duration'");
+                    action.duration = value["duration"].as<float>();
+                    if (action.duration <= 0.0f)
+                        fail(value["duration"], sourceName, "'moveToPlayer.duration' must be positive");
+                    if (value["speed"])
+                        fail(value["speed"], sourceName, "'moveToPlayer.speed' is only valid with 'mode: homing'");
+                } else {
+                    if (!value["speed"] || !value["timeout"])
+                        fail(value, sourceName, "Homing 'moveToPlayer' needs 'speed' and 'timeout'");
+                    action.speed = value["speed"].as<float>();
+                    action.duration = value["timeout"].as<float>();
+                    if (action.speed <= 0.0f)
+                        fail(value["speed"], sourceName, "'moveToPlayer.speed' must be positive");
+                    if (action.duration <= 0.0f)
+                        fail(value["timeout"], sourceName, "'moveToPlayer.timeout' must be positive");
+                    if (value["duration"])
+                        fail(value["duration"], sourceName, "'moveToPlayer.duration' is only valid with 'mode: linear'");
+                }
             } else if (key == "shoot") {
                 action.kind = ActionKind::Shoot;
                 action.shoot = parseShoot(value, sourceName);

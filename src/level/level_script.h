@@ -38,12 +38,15 @@ namespace rgp {
         float interval = 0.2f;
     };
 
-    enum class ActionKind : uint8_t { Wait, MoveTo, Shoot, Despawn, Emit, WaitSignal };
+    enum class ActionKind : uint8_t { Wait, MoveTo, MoveToPlayer, Shoot, Despawn, Emit, WaitSignal };
+    enum class MoveMode : uint8_t { Linear, Homing };
 
     struct Action {
         ActionKind kind = ActionKind::Wait;
         float duration = 0.0f;
         Vector2F target{};
+        MoveMode moveMode = MoveMode::Linear;
+        float speed = 200.0f;
         ShootParams shoot{};
         std::string signal;
     };

@@ -109,6 +109,41 @@ auto rgp::EnemyEntity::executeAction(
             if (t >= 1.0f) advance(job);
             break;
         }
+        case ActionKind::MoveToPlayer: {
+            if (!job.started) {
+                job.started = true;
+                job.startPosition = getPosition();
+                job.targetPosition = playerPosition;
+            }
+            job.elapsed += fixedDt;
+            if (action.moveMode == MoveMode::Linear) {
+                const float t = std::clamp(job.elapsed / action.duration, 0.0f, 1.0f);
+                const auto startCenter = Vector2F{
+                    job.startPosition.x + getWidth() / 2.0f,
+                    job.startPosition.y + getHeight() / 2.0f
+                };
+                const float x = std::lerp(startCenter.x, job.targetPosition.x, t);
+                const float y = std::lerp(startCenter.y, job.targetPosition.y, t);
+                setPosition({x - getWidth() / 2.0f, y - getHeight() / 2.0f});
+                if (t >= 1.0f) advance(job);
+            } else {
+                const auto center = getCenter();
+                const float dx = playerPosition.x - center.x;
+                const float dy = playerPosition.y - center.y;
+                const float distance = std::sqrt(dx * dx + dy * dy);
+                const float step = std::min(action.speed * fixedDt, distance);
+                if (distance > 0.0f) {
+                    const float nx = dx / distance;
+                    const float ny = dy / distance;
+                    setPosition({
+                        getX() + nx * step,
+                        getY() + ny * step
+                    });
+                }
+                if (job.elapsed >= action.duration) advance(job);
+            }
+            break;
+        }
         case ActionKind::Shoot: {
             if (!job.started) {
                 job.started = true;

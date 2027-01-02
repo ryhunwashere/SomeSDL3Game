@@ -63,6 +63,8 @@ Each action is a single-key map, executed sequentially per enemy.
 | --- | --- | --- |
 | `wait: 0.5` | seconds | Wait before continuing. |
 | `moveTo: {to: [x, y], duration: 1.0}` | target, seconds | Linear movement to a point. |
+| `moveToPlayer: {mode: linear, duration: 1.0}` | `mode`, `duration` | Moves toward the player's position sampled once when the action starts, reaching it over `duration` seconds. |
+| `moveToPlayer: {mode: homing, speed: 150, timeout: 3.0}` | `mode`, `speed`, `timeout` | Continuously moves toward the player's current position at `speed` px/s until `timeout` seconds elapse or the enemy is killed. |
 | `shoot: {...}` | `count`, `spread`, `aim`, `angle`, `speed`, `timeAlive`, `times`, `interval` | Fires `times` volleys of `count` bullets in a fan of `spread` degrees centered on `angle` (90 = down), `interval` seconds apart. Defaults: count 1, spread 0, aim `fixed`, angle 90 (0 when `aim: player`), speed 200, timeAlive 5, times 1, interval 0.2. With `aim: player`, each volley aims at the player's current position; `angle` cannot be used together with it. |
 | `despawn: {}` | — | Removes the enemy. |
 | `emit: name` | signal name | Raises a signal immediately. |
