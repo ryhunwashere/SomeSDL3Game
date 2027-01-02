@@ -6,19 +6,20 @@
 
 rgp::Font::Font(AssetManager& assetManager, const std::string_view binPath, const std::string_view fontPath, const float size, const TTF_HorizontalAlignment align)
     : m_stream(assetManager.getStream(binPath, fontPath)),
+      m_path(fontPath),
       m_fontPtr(TTF_OpenFontIO(m_stream.get(), false, size)) {
     if (!m_fontPtr)
         throw SDLException("Font failed to load");
 
     TTF_SetFontWrapAlignment(m_fontPtr, align);
 
-    SDL_Log("Font loaded: %.*s | Size: %f", static_cast<int>(fontPath.size()), fontPath.data(), size);
+    SDL_Log("Font loaded: %s | Size: %f", m_path.c_str(), size);
 }
 
 rgp::Font::~Font() {
     if (m_fontPtr) {
         TTF_CloseFont(m_fontPtr);
         m_fontPtr = nullptr;
-        SDL_Log("Font destroyed");
+        SDL_Log("Font destroyed: %s", m_path.c_str());
     }
 }

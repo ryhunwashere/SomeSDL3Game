@@ -13,19 +13,20 @@ rgp::TextEntity::TextEntity(
         ctx.getTextEngine().getEnginePtr(),
         ctx.getFontFactory().getFont(fontType)->getFontPtr(),
         initialText.data(),
-        initialText.length()))
+        initialText.length())),
+    m_text(initialText)
 {
     if (!m_textPtr)
         throw SDLException("Failed to create Text Entity");
 
-    SDL_Log("Text Entity created. Text: %s", initialText.data());
+    SDL_Log("Text Entity created. Text: %s", m_text.c_str());
 }
 
 rgp::TextEntity::~TextEntity() {
     if (m_textPtr) {
         TTF_DestroyText(m_textPtr);
         m_textPtr = nullptr;
-        SDL_Log("Text Entity destroyed.");
+        SDL_Log("Text Entity destroyed. Text: %s", m_text.c_str());
     }
 }
 
@@ -49,6 +50,7 @@ void rgp::TextEntity::draw([[maybe_unused]] float alpha) {
 void rgp::TextEntity::setText(const std::string_view text) const {
     if (!TTF_SetTextString(m_textPtr, text.data(), text.length())) [[unlikely]]
         throw SDLException("Failed to set text Entity");
+    m_text = text;
 }
 
 void rgp::TextEntity::setColor(const Color& color) const {

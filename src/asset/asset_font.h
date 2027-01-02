@@ -1,4 +1,5 @@
 #pragma once
+#include <string>
 #include <string_view>
 #include <SDL3_ttf/SDL_ttf.h>
 
@@ -16,8 +17,8 @@ namespace rgp {
         [[nodiscard]] auto getFontPtr() const -> TTF_Font* { return m_fontPtr; }
 
     private:
-        // Font keeps reading from the stream, so it must outlive m_fontPtr
         AssetManager::Stream m_stream;
+        std::string m_path;
         TTF_Font* m_fontPtr;
     };
 }

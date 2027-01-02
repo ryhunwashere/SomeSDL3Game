@@ -31,7 +31,8 @@ rgp::Track::~Track() {
     MIX_DestroyTrack(m_trackPtr);
     SDL_DestroyProperties(m_trackProps);
 
-    SDL_Log("Track destroyed");
+    const auto path = m_audio->getPath();
+    SDL_Log("Track destroyed: %.*s", static_cast<int>(path.size()), path.data());
 }
 
 void rgp::Track::play() const {

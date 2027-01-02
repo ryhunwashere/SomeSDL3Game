@@ -1,5 +1,6 @@
 #pragma once
 #include <SDL3/SDL.h>
+#include <string>
 #include <string_view>
 
 #include "../manager/manager_asset.h"
@@ -21,6 +22,7 @@ namespace rgp {
 
     private:
         AssetManager::Stream m_stream;
+        std::string m_path;
         SDL_Texture* m_texturePtr;
         float m_textureWidth  = 0.0f;
         float m_textureHeight = 0.0f;

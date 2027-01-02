@@ -20,7 +20,8 @@ namespace rgp {
         TextEntity(const TextEntity&) = delete;
         TextEntity& operator=(const TextEntity&) = delete;
 
-        TextEntity(TextEntity&& other) noexcept : m_renderer(other.m_renderer), m_textPtr(other.m_textPtr) {
+        TextEntity(TextEntity&& other) noexcept
+            : m_renderer(other.m_renderer), m_textPtr(other.m_textPtr), m_text(std::move(other.m_text)) {
             other.m_textPtr = nullptr;
         }
 
@@ -28,6 +29,7 @@ namespace rgp {
             if (this != &other) {
                 if (m_textPtr) TTF_DestroyText(m_textPtr);
                 m_textPtr = other.m_textPtr;
+                m_text = std::move(other.m_text);
                 other.m_textPtr = nullptr;
             }
             return *this;
@@ -40,5 +42,6 @@ namespace rgp {
     private:
         RendererEngine& m_renderer;
         TTF_Text* m_textPtr;
+        mutable std::string m_text;
     };
 }

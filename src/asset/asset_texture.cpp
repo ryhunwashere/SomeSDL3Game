@@ -7,6 +7,7 @@
 
 rgp::Texture::Texture(AssetManager& assetManager, RendererEngine& renderer, const std::string_view binPath, const std::string_view texturePath) :
     m_stream(assetManager.getStream(binPath, texturePath)),
+    m_path(texturePath),
     m_texturePtr([this, &renderer, &texturePath]() -> SDL_Texture* {
         SDL_Surface* surface = SDL_LoadPNG_IO(m_stream.get(), false);
         if (!surface)
@@ -36,6 +37,6 @@ rgp::Texture::Texture(AssetManager& assetManager, RendererEngine& renderer, cons
 rgp::Texture::~Texture() {
     if (m_texturePtr) {
         SDL_DestroyTexture(m_texturePtr);
-        SDL_Log("Texture destroyed.");
+        SDL_Log("Texture destroyed: %s", m_path.c_str());
     }
 }
