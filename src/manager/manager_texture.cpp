@@ -7,8 +7,9 @@
 #include "../constant/constant.h"
 #include "../enum/enum_texture_type.h"
 
-rgp::TextureManager::TextureManager(RendererEngine& renderer) :
+rgp::TextureManager::TextureManager(RendererEngine& renderer, AssetManager& assetManager) :
     m_renderer(renderer),
+    m_assetManager(assetManager),
     m_texturePaths([]() -> std::array<const char*, static_cast<size_t>(TextureType::Count)> {
         std::array<const char*, static_cast<size_t>(TextureType::Count)> arr{};
 
@@ -30,7 +31,7 @@ auto rgp::TextureManager::getTexture(TextureType type) -> Texture* {
     }
 
     SDL_Log("Loading and caching texture: %zu", index);
-    m_textureCache[index] = std::make_unique<Texture>(m_renderer, m_texturePaths[index]);
+    m_textureCache[index] = std::make_unique<Texture>(m_assetManager, m_renderer, "asset.bin", m_texturePaths[index]);
     return m_textureCache[index].get();
 }
 

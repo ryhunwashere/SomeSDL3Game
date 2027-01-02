@@ -3,10 +3,12 @@
 
 #include "../except_sdl.h"
 #include "../engine/engine_renderer.h"
+#include "../manager/manager_asset.h"
 
-rgp::Texture::Texture(RendererEngine& renderer, std::string_view texturePath) :
-    m_texturePtr([&renderer, &texturePath]() -> SDL_Texture* {
-        SDL_Surface* surface = SDL_LoadPNG(texturePath.data());
+rgp::Texture::Texture(AssetManager& assetManager, RendererEngine& renderer, const std::string_view binPath, const std::string_view texturePath) :
+    m_texturePtr([&assetManager, &renderer, &texturePath, &binPath]() -> SDL_Texture* {
+        const auto textureStream = assetManager.getStream(binPath, texturePath);
+        SDL_Surface* surface = SDL_LoadPNG_IO(textureStream.get(), false);
         if (!surface)
             throw SDLException("Texture surface creation error");
 
@@ -22,7 +24,7 @@ rgp::Texture::Texture(RendererEngine& renderer, std::string_view texturePath) :
             || !SDL_SetTextureAlphaModFloat(texture, 1.0f))
             throw SDLException("Failed to set texture default color/alpha mod");
 
-        SDL_Log("Texture created");
+        SDL_Log("Texture loaded: %.*s", static_cast<int>(texturePath.size()), texturePath.data());
 
         return texture;
     }())

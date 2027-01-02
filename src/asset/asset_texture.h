@@ -3,11 +3,12 @@
 #include <string_view>
 
 namespace rgp {
+    class AssetManager;
     class RendererEngine;
 
     class Texture {
     public:
-        Texture(RendererEngine& renderer, std::string_view texturePath);
+        Texture(AssetManager& assetManager, RendererEngine& renderer, std::string_view binPath, std::string_view texturePath);
         ~Texture();
 
         [[nodiscard]] auto getTexturePtr()      const -> SDL_Texture* { return m_texturePtr; }
