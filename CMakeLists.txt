@@ -48,6 +48,7 @@ set(SOURCES
 
         src/util/util_intersect.h
         src/util/util_logger.h
+        src/util/util_popup.h
         src/type/type_circle.h
         src/type/type_color.h
         src/type/type_vector2f.h
