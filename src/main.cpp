@@ -2,6 +2,7 @@
 
 #include "except_sdl.h"
 #include <SDL3/SDL_main.h>
+#include "asset/asset_manifest.h"
 #include "game.h"
 #include "util/util_logger.h"
 #include "util/util_popup.h"
@@ -23,6 +24,8 @@ auto SDL_AppInit(void** appstate, [[maybe_unused]] int argc, [[maybe_unused]] ch
 #endif
 
     try {
+        rgp::verifyAssetBins();
+
         auto game = std::make_unique<rgp::Game>();
         *appstate = game.release();
         return SDL_APP_CONTINUE;
